@@ -18,6 +18,6 @@ public class CorsConfig implements WebMvcConfigurer {
                 //allowedOrigins es que origne pueden pedir datos, solo la paginade de react
                 .allowedOrigins("http://localhost:5173")
                 //que tipos de peticion acpeta, solo get, o sea solo consultar
-                .allowedMethods("GET");
+                .allowedMethods("GET", "POST", "PUT");
     }
 }
