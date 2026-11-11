@@ -1,0 +1,32 @@
+### 1. Sin fecha: debe fallar porque hoy la ventana está cerrada
+POST http://localhost:8080/api/alumnos/1/solicitudes
+Content-Type: application/json
+
+{"idGrupo": 57}
+
+### 2. Con fecha dentro de la ventana: debe guardarse como PENDIENTE
+POST http://localhost:8080/api/alumnos/1/solicitudes?momento=2026-08-21T10:00:00
+Content-Type: application/json
+
+{"idGrupo": 57}
+
+### 3. Repetir la misma petición: debe fallar por solicitud pendiente
+POST http://localhost:8080/api/alumnos/1/solicitudes?momento=2026-08-21T10:00:00
+Content-Type: application/json
+
+{"idGrupo": 57}
+
+### 4. Grupo 53 (DAA): debe fallar porque ya cursa o aprobó esa materia
+POST http://localhost:8080/api/alumnos/1/solicitudes?momento=2026-08-21T10:00:00
+Content-Type: application/json
+
+{"idGrupo": 53}
+
+### 5. Otra materia distinta (Automatización): debe guardarse como PENDIENTE
+POST http://localhost:8080/api/alumnos/1/solicitudes?momento=2026-08-21T10:00:00
+Content-Type: application/json
+
+{"idGrupo": 59}
+
+### 6. Ver las solicitudes del alumno
+GET http://localhost:8080/api/alumnos/1/solicitudes
