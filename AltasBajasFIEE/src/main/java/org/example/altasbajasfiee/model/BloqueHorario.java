@@ -1,9 +1,5 @@
 package org.example.altasbajasfiee.model;
-
 import jakarta.persistence.*;
-import org.springframework.cglib.core.Local;
-
-import java.time.LocalDate;
 import java.time.LocalTime;
 
 @Entity
@@ -24,10 +20,10 @@ public class BloqueHorario {
     private DiaSemana dia;
 
     @Column(name = "horainicio", nullable = false)
-    private LocalTime horainicio;
+    private LocalTime horaInicio;
 
     @Column(name = "horafin", nullable = false)
-    private LocalTime horafin;
+    private LocalTime horaFin;
 
 
     public BloqueHorario() {
@@ -54,18 +50,18 @@ public class BloqueHorario {
         this.dia = dia;
     }
 
-    public LocalTime getHorainicio() {
-        return horainicio;
+    public LocalTime getHoraInicio() {
+        return horaInicio;
     }
-    public void setHorainicio(LocalTime horainicio) {
-        this.horainicio = horainicio;
+    public void setHoraInicio(LocalTime horaInicio) {
+        this.horaInicio = horaInicio;
     }
 
-    public LocalTime getHorafin() {
-        return horafin;
+    public LocalTime getHoraFin() {
+        return horaFin;
     }
-    public void setHorafin(LocalTime horafin) {
-        this.horafin = horafin;
+    public void setHoraFin(LocalTime horaFin) {
+        this.horaFin = horaFin;
     }
 
 }
