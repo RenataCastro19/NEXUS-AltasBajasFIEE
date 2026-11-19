@@ -1,0 +1,19 @@
+:root{
+    --verde-900:#0b3d25;
+    --verde-800: #14683a;
+    --verde-700: #1b7a3d;
+    --verde-500: #4a9d4f;
+    --verde-100: #e3efdc;
+    --verde-50: #f4f8f0;
+    --azul-700: #17529e;
+    --azul-900: #0f3a73;
+    --blanco: #ffffff;
+    --tinta: #1d2a22;
+    --tinta-suave: #56655c;
+    --linea: #cdd7c8;
+    --ambar: #8a5a00;
+    --rojo: #9b2c1f;
+
+    --fuente-titulo: "Times New Roman", Time, serif;
+    --fuente-texto: "Gill Sans", "Gill Sans MT", "Cabin Variable", Calibri, sans-serif;
+}

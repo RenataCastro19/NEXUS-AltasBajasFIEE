@@ -1,0 +1,39 @@
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: var(--fuente-texto);
+    font-size: 17px;
+    line-height: 1.5;
+    color: var(--tinta);
+    background: var(--blanco);
+}
+
+h1, h2, h3 {
+    font-family: var(--fuente-titulo);
+    margin:0;
+    line-height: 1.2;
+}
+
+p{
+    margin: 0;
+}
+
+button, input{
+    font: inherit;
+}
+
+:focus-visible{
+    outline:3px solid var(--verde-500);
+    outline-offset:2px;
+}
+
+
+.contenedor {
+    width:100%;
+    max-width: 1180px;
+    margin:0 auto;
+    padding: 0 24px;
+}

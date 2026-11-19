@@ -1,0 +1,98 @@
+
+.encabezado__franja {
+    /* Fondo verde muy claro para distinguirla del blanco del resto */
+    background: var(--verde-50);
+    /* Línea delgada abajo: 1px de grosor, continua, color de las líneas */
+    border-bottom: 1px solid var(--linea);
+    /* Letra pequeña: es información secundaria */
+    font-size: 14px;
+    color: var(--tinta-suave);
+    /* Relleno: 6px arriba y abajo, 0 a los lados (los lados los pone .contenedor) */
+    padding: 6px 0;
+}
+
+/* ---------- Nombre del sistema ---------- */
+.encabezado__marca {
+    /* Aire arriba y abajo del nombre, para que no quede pegado a la franja ni al menú */
+    padding-top: 20px;
+    padding-bottom: 18px;
+}
+
+.marca__nombre {
+    /* Times New Roman, como los títulos */
+    font-family: var(--fuente-titulo);
+    font-size: 42px;
+    /* 700 = negrita */
+    font-weight: 700;
+    /* Separa las letras un 14% del tamaño de la letra: N E X U S */
+    letter-spacing: 0.14em;
+    /* Azul institucional */
+    color: var(--azul-700);
+    /* Altura de renglón igual al tamaño de la letra, para que no deje espacio de más */
+    line-height: 1;
+}
+
+.marca__lema {
+    /* Separación entre NEXUS y el lema */
+    margin-top: 6px;
+    font-size: 17px;
+    color: var(--tinta-suave);
+}
+
+/* ---------- Menú ---------- */
+.menu {
+    /* Barra verde de lado a lado de la pantalla */
+    background: var(--verde-800);
+}
+
+.menu__fila {
+    /* Acomoda los enlaces en fila, uno junto a otro */
+    display: flex;
+    /* 4px de espacio entre enlaces */
+    gap: 4px;
+}
+
+.menu__enlace {
+    /* Texto blanco sobre el verde */
+    color: var(--blanco);
+    /* Quita el subrayado que traen los enlaces */
+    text-decoration: none;
+    font-size: 18px;
+    /* Tres valores: 13px arriba, 24px a los lados, 11px abajo.
+       Abajo es menos porque el borde de arriba (4px) ya ocupa espacio. */
+    padding: 13px 24px 11px;
+    /* Borde invisible arriba: reserva el espacio para que el enlace activo, que lo pinta,
+       no haga "saltar" el menú */
+    border-top: 4px solid transparent;
+}
+
+/* :hover = cuando el ratón está encima del enlace */
+.menu__enlace:hover {
+    /* Un verde un poco más claro que la barra */
+    background: var(--verde-700);
+}
+
+/* .menu__enlace.activo (sin espacio) = el enlace que tiene LAS DOS clases: la pantalla actual */
+.menu__enlace.activo {
+    /* Fondo blanco: parece una pestaña unida al contenido de abajo */
+    background: var(--blanco);
+    color: var(--verde-900);
+    font-weight: 700;
+    /* Pinta de verde el borde que antes era invisible */
+    border-top-color: var(--verde-500);
+}
+
+/* ---------- Pie de página ---------- */
+.pie {
+    /* Verde muy oscuro */
+    background: var(--verde-900);
+    /* Línea azul gruesa arriba, para separar el pie del contenido */
+    border-top: 6px solid var(--azul-700);
+    /* Verde muy claro para el texto: sobre el fondo oscuro se lee mejor que el blanco puro */
+    color: #d6e8d4;
+    font-size: 15px;
+    /* 22px arriba y abajo */
+    padding: 22px 0;
+    /* Separación entre el contenido de la página y el pie */
+    margin-top: 40px;
+}
