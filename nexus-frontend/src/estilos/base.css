@@ -37,3 +37,8 @@ button, input{
     margin:0 auto;
     padding: 0 24px;
 }
+
+.pagina {
+    padding-top: 26px;
+    padding-bottom: 60px;
+}
