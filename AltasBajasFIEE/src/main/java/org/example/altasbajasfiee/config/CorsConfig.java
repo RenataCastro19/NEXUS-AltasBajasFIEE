@@ -16,7 +16,7 @@ public class CorsConfig implements WebMvcConfigurer {
         //addmapping es a que rutas se aplica el permiso
         registry.addMapping("/api/**")
                 //allowedOrigins es que origne pueden pedir datos, solo la paginade de react
-                .allowedOrigins("http://localhost:5173")
+                .allowedOrigins("http://localhost:*")
                 //que tipos de peticion acpeta, solo get, o sea solo consultar
                 .allowedMethods("GET", "POST", "PUT");
     }
