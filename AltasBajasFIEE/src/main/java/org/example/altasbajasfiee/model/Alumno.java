@@ -25,6 +25,9 @@ public class Alumno {
     @JoinColumn(name = "idprogramaeducativo", nullable = false)
     private ProgramaEducativo programaEducativo;
 
+    @Column(name = "contrasena", nullable = false, length = 100)
+    private String contrasena;
+
 
     public Alumno() {}
 
@@ -62,5 +65,9 @@ public class Alumno {
         this.programaEducativo = programaEducativo;
     }
 
+
+    public String getContrasena(){
+        return contrasena;
+    }
 
 }

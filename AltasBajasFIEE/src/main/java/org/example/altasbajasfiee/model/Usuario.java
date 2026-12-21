@@ -20,6 +20,9 @@ public class Usuario {
     @Column(name = "correoinstitucional", length = 100, unique = true)
     private String correoInstitucional;
 
+    @Column(name = "contrasena", nullable = false, length = 100)
+    private String contrasena;
+
     public Usuario() {}
 
     public Integer getIdUsuario() {
@@ -52,5 +55,9 @@ public class Usuario {
 
     public void setCorreoInstitucional(String correoInstitucional) {
         this.correoInstitucional = correoInstitucional;
+    }
+
+    public String getContrasena() {
+        return contrasena;
     }
 }
