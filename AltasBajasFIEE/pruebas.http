@@ -1,32 +1,63 @@
-### 1. Sin fecha: debe fallar porque hoy la ventana está cerrada
-POST http://localhost:8080/api/alumnos/1/solicitudes
+### 1. Login de alumno correcto: debe responder 200 con token, tipo ALUMNO, id 1 y su nombre
+POST http://localhost:8080/api/auth/login
 Content-Type: application/json
 
-{"idGrupo": 57}
+{
+  "matricula": "S22019640",
+  "contrasena": "nexus123"
+}
 
-### 2. Con fecha dentro de la ventana: debe guardarse como PENDIENTE
-POST http://localhost:8080/api/alumnos/1/solicitudes?momento=2026-08-21T10:00:00
+> {%
+    // guarda el token de la respuesta en una variable llamada tokenAlumno,
+    // para usarla en las pruebas de abajo sin copiarlo a mano
+    client.global.set("tokenAlumno", response.body.token);
+%}
+
+### 2. Login con contraseña incorrecta: debe responder 400 con "Matricula o contraseña incorrecta"
+POST http://localhost:8080/api/auth/login
 Content-Type: application/json
 
-{"idGrupo": 57}
+{
+  "matricula": "S22019640",
+  "contrasena": "otra"
+}
 
-### 3. Repetir la misma petición: debe fallar por solicitud pendiente
-POST http://localhost:8080/api/alumnos/1/solicitudes?momento=2026-08-21T10:00:00
+### 3. Login de secretaria: debe responder 200 con tipo SECRETARIO e id 6
+POST http://localhost:8080/api/auth/login
 Content-Type: application/json
 
-{"idGrupo": 57}
+{
+  "matricula": "S0000001",
+  "contrasena": "nexus123"
+}
 
-### 4. Grupo 53 (DAA): debe fallar porque ya cursa o aprobó esa materia
-POST http://localhost:8080/api/alumnos/1/solicitudes?momento=2026-08-21T10:00:00
+> {%
+    client.global.set("tokenSecretario", response.body.token);
+%}
+
+### 4. Login de un profesor (no secretario): debe responder 400 con "Tu cuenta no tiene acceso a este sistema"
+POST http://localhost:8080/api/auth/login
 Content-Type: application/json
 
-{"idGrupo": 53}
+{
+  "matricula": "SIN-PROF",
+  "contrasena": "nexus123"
+}
 
-### 5. Otra materia distinta (Automatización): debe guardarse como PENDIENTE
-POST http://localhost:8080/api/alumnos/1/solicitudes?momento=2026-08-21T10:00:00
-Content-Type: application/json
+### 5. Mis solicitudes SIN token: debe responder 401
+GET http://localhost:8080/api/alumnos/yo/solicitudes
 
-{"idGrupo": 59}
+### 6. Mis solicitudes CON token de alumno: debe responder 200 con la lista
+GET http://localhost:8080/api/alumnos/yo/solicitudes
+Authorization: Bearer {{tokenAlumno}}
 
-### 6. Ver las solicitudes del alumno
-GET http://localhost:8080/api/alumnos/1/solicitudes
+### 7. Alumno intentando entrar a la secretaría: debe responder 403
+GET http://localhost:8080/api/secretaria/solicitudes/pendientes
+Authorization: Bearer {{tokenAlumno}}
+
+### 8. Secretaria viendo pendientes: debe responder 200
+GET http://localhost:8080/api/secretaria/solicitudes/pendientes
+Authorization: Bearer {{tokenSecretario}}
+
+### 9. Ruta de prueba vieja: debe responder 401, porque anyRequest().denyAll() la bloquea
+GET http://localhost:8080/prueba/creditos/1
