@@ -7,14 +7,14 @@
 // */
 
 
-import { pedir } from "./cliente.js";
+import { pedir } from "./cliente";
 
 export function listarPendientes() {
     return pedir("/secretaria/solicitudes/pendientes");
 }
 
-export function resolverSolicitud(idSolicitud, accion, idSecretario) {
-    return pedir("/secretaria/solicitudes/" + idSolicitud + "/" + accion + "?idSecretario=" + idSecretario, {
+export function resolverSolicitud(idSolicitud, accion) {
+    return pedir("/secretaria/solicitudes/" + idSolicitud + "/" + accion, {
         method: "PUT",
     });
 }

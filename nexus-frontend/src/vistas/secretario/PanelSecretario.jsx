@@ -7,7 +7,6 @@
 
 import {useEffect, useState} from "react";
 import {listarPendientes, resolverSolicitud} from "../../api/secretarioApi.js";
-import {ID_SECRETARIO_INICIAL} from "../../config.js";
 import Aviso from "../../componentes/Aviso.jsx";
 import TablaPendientes from "./TablaPendientes.jsx";
 import "../../estilos/secretario.css"
@@ -42,10 +41,12 @@ export default function PanelSecretario(){
         //marca la solicitud como en proceso
         setEnProceso(solicitud.idSolicitudDetalle);
         try{
-            await resolverSolicitud(solicitud.idSolicitudDetalle, accion, ID_SECRETARIO_INICIAL);
+            await resolverSolicitud(solicitud.idSolicitudDetalle, accion);
 
-            const resultado = accion === "aceptar" ? "fue aceptada y el alumno quedó inscrito en el grupo" : " fue rechazada";
-            setAviso({tipo: "ok", texto: "La solicitud " + solicitud.idSolicitudDetalle + resultado});
+            const resultado = accion === "aceptar"
+                ? "fue aceptada y el alumno quedó inscrito en el grupo"
+                : "fue rechazada";
+            setAviso({tipo: "ok", texto: "La solicitud " + solicitud.idSolicitudDetalle + " " + resultado});
 
             await cargar();
         }catch (e) {
@@ -62,7 +63,6 @@ export default function PanelSecretario(){
             <Aviso aviso ={aviso} alCerrar={() => setAviso(null)}/>
 
             <h1>Solicitudes por resolver</h1>
-            <p> Solicitudes pendientes</p>
             <h2 className= "titulo-seccion">Bandeja de entrada</h2>
             <p className= "conteo">{pendientes.length} solicitudes pendientes</p>
             {cargando && <p>Cargando solicitudes...</p>}
