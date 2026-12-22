@@ -10,6 +10,4 @@
 export const API = "http://localhost:8080/api";
 export const ID_PERIODO = 9;
 export const NOMBRE_PERIODO = "202701";
-export const ID_ALUMNO_INICIAL = 1;
-export const ID_SECRETARIO_INICIAL = 6;
 export const MOMENTO_DEMO = "2026-08-21T10:00:00";

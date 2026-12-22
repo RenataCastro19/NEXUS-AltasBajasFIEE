@@ -90,7 +90,7 @@ public class AuthService {
 
         //si no tiene el rol, se rechaza aunque la contraseña sea correcta
         if(!esSecretario){
-            throw new ReglaNegocioException("tu cuenta no tiene acceso a este sistema");
+            throw new ReglaNegocioException("Tu cuenta no tiene acceso a este sistema");
         }
 
         //correcto, sesion de tipo secretario con el id y el nombre de usuario

@@ -75,13 +75,13 @@ public class SolicitudAltaService {
         boolean yaTieneMateria = inscripcionRepository.tieneMateria(idAlumno, idEE, estadosQueBloquean);
 
         if (yaTieneMateria) {
-            throw new ReglaNegocioException("La materia " + grupo.getExperienciaEducativa().getNombreEE() + " está siendo cursada o ya fue aprobada ");
+            throw new ReglaNegocioException("La materia " + grupo.getExperienciaEducativa().getNombreEE() + " está siendo cursada o ya fue aprobada.");
         }
 
         boolean yaPidioGrupo = solicitudDetalleRepository.existsBySolicitudTramiteAlumnoIdAlumnoAndGrupoIdGrupoAndEstado(idAlumno, idGrupo, EstadoSolicitudDetalle.PENDIENTE);
 
         if(yaPidioGrupo) {
-            throw new ReglaNegocioException("ya tiene una solicitud pendiente para ese grupo");
+            throw new ReglaNegocioException("Ya tienes una solicitud pendiente para ese grupo");
         }
 
 

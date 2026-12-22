@@ -125,7 +125,7 @@ public class SecretarioService {
 
         //si su estado no es pendiente no puede ya ser revisada
         if(detalle.getEstado() != EstadoSolicitudDetalle.PENDIENTE){
-            throw new ReglaNegocioException("Esa solicitu ya fue resuelta");
+            throw new ReglaNegocioException("Esa solicitu ya fue resuelta.");
         }
         return detalle;
     }

@@ -42,7 +42,7 @@ public class OfertaService {
             List<String> horarios = new ArrayList<>();
 
             for(BloqueHorario bloque: bloques){
-                String texto = bloque.getDia() + " " + bloque.getHoraInicio() + " " + bloque.getHoraFin();
+                String texto = bloque.getDia().getNombre() + " " + bloque.getHoraInicio() + "-" + bloque.getHoraFin();
 
                 horarios.add(texto);
 

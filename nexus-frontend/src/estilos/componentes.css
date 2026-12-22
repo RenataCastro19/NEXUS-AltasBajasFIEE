@@ -1,211 +1,3 @@
-
-.encabezado__franja {
-    /* Fondo verde muy claro para distinguirla del blanco del resto */
-    background: var(--verde-50);
-    /* Línea delgada abajo: 1px de grosor, continua, color de las líneas */
-    border-bottom: 1px solid var(--linea);
-    /* Letra pequeña: es información secundaria */
-    font-size: 14px;
-    color: var(--tinta-suave);
-    /* Relleno: 6px arriba y abajo, 0 a los lados (los lados los pone .contenedor) */
-    padding: 6px 0;
-}
-
-/* ---------- Nombre del sistema ---------- */
-.encabezado__marca {
-    /* Aire arriba y abajo del nombre, para que no quede pegado a la franja ni al menú */
-    padding-top: 20px;
-    padding-bottom: 18px;
-}
-
-.marca__nombre {
-    /* Times New Roman, como los títulos */
-    font-family: var(--fuente-titulo);
-    font-size: 42px;
-    /* 700 = negrita */
-    font-weight: 700;
-    /* Separa las letras un 14% del tamaño de la letra: N E X U S */
-    letter-spacing: 0.14em;
-    /* Azul institucional */
-    color: var(--azul-700);
-    /* Altura de renglón igual al tamaño de la letra, para que no deje espacio de más */
-    line-height: 1;
-}
-
-.marca__lema {
-    /* Separación entre NEXUS y el lema */
-    margin-top: 6px;
-    font-size: 17px;
-    color: var(--tinta-suave);
-}
-
-/* ---------- Menú ---------- */
-.menu {
-    /* Barra verde de lado a lado de la pantalla */
-    background: var(--verde-800);
-}
-
-.menu__fila {
-    /* Acomoda los enlaces en fila, uno junto a otro */
-    display: flex;
-    /* 4px de espacio entre enlaces */
-    gap: 4px;
-}
-
-.menu__enlace {
-    /* Texto blanco sobre el verde */
-    color: var(--blanco);
-    /* Quita el subrayado que traen los enlaces */
-    text-decoration: none;
-    font-size: 18px;
-    /* Tres valores: 13px arriba, 24px a los lados, 11px abajo.
-       Abajo es menos porque el borde de arriba (4px) ya ocupa espacio. */
-    padding: 13px 24px 11px;
-    /* Borde invisible arriba: reserva el espacio para que el enlace activo, que lo pinta,
-       no haga "saltar" el menú */
-    border-top: 4px solid transparent;
-}
-
-/* :hover = cuando el ratón está encima del enlace */
-.menu__enlace:hover {
-    /* Un verde un poco más claro que la barra */
-    background: var(--verde-700);
-}
-
-/* .menu__enlace.activo (sin espacio) = el enlace que tiene LAS DOS clases: la pantalla actual */
-.menu__enlace.activo {
-    /* Fondo blanco: parece una pestaña unida al contenido de abajo */
-    background: var(--blanco);
-    color: var(--verde-900);
-    font-weight: 700;
-    /* Pinta de verde el borde que antes era invisible */
-    border-top-color: var(--verde-500);
-}
-
-/* ---------- Pie de página ---------- */
-.pie {
-    /* Verde muy oscuro */
-    background: var(--verde-900);
-    /* Línea azul gruesa arriba, para separar el pie del contenido */
-    border-top: 6px solid var(--azul-700);
-    /* Verde muy claro para el texto: sobre el fondo oscuro se lee mejor que el blanco puro */
-    color: #d6e8d4;
-    font-size: 15px;
-    /* 22px arriba y abajo */
-    padding: 22px 0;
-    /* Separación entre el contenido de la página y el pie */
-    margin-top: 40px;
-}
-
-
-.boton {
-    border:1px solid transparent;
-    border-radius: 2px;
-    padding: 9px 16px;
-    font-size: 16px;
-    cursor: pointer;
-}
-
-.boton--verde {
-    background: var(--verde-700);
-    color: var(--blanco);
-}
-
-
-.boton--verde:hover {
-    background: var(--verde-900);
-}
-
-.aviso {
-    position: fixed;
-    left:0;
-    right: 0;
-    bottom: 0;
-    z-index: 50;
-    color: var(--blanco);
-    padding: 14px 0;
-}
-
-.aviso--ok {
-    background: var(--verde-900);
-}
-
-.aviso--error {
-    background: #7e2218;
-}
-
-.aviso__fila {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 16px;
-}
-
-.aviso__cerrar {
-    flex: none;
-    background: transparent;
-    color: var(--blanco);
-    border: 1px solid var(--blanco);
-    padding: 4px 14px;
-    cursor: pointer;
-}
-
-/* titulos de la seccion de oferta de grupos y de mis solicitudes*/
-.titulo-seccion {
-    font-size: 20px;
-    color: var(--azul-700);
-    padding-bottom: 6px;
-    border-bottom: 2px solid var(--verde-700);
-    margin-top: 24px;
-}
-
-/*texto pequeño para los conteod de los grpos o revisiones, son los grises*/
-.conteo {
-    margin: 8px 0 14px;
-    font-size: 15px;
-    color: var(--tinta-suave);
-
-}
-
-/*recuadro de nota de cuando la lista esta vacia*/
-.nota {
-    background: var(--verde-50);
-    border: 1px solid var(--linea);
-    padding: 14px 16px;
-    color: var(--tinta-suave);
-
-}
-
-.sello {
-    display: inline-block;
-    flex: none;
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    padding: 3px 9px;
-    border: 2px solid currentColor;
-    outline: 1px solid currentColor;
-    outline-offset: 2px;
-    transform: rotate(-4deg);
-    margin: 4px 6px 0 0;
-
-}
-
-
-.sello--pendiente {
-    color: var(--ambar);
-}
-
-.sello--aceptada {
-    color: var(--verde-700);
-}
-
-.sello--rechazada {
-    color: var(--rojo);
-}
-
-
 .encabezado__franja {
     background: var(--verde-50);
     border-bottom: 1px solid var(--linea);
@@ -369,16 +161,11 @@
 .sello {
     display: inline-block;
     flex: none;
-    font-size: 12px;
+    font-size: 13px;
     font-weight: 700;
-    letter-spacing: 0.14em;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
-    padding: 3px 9px;
-    border: 2px solid currentColor;
-    outline: 1px solid currentColor;
-    outline-offset: 2px;
-    transform: rotate(-4deg);
-    margin: 4px 6px 0 0;
+    margin: 2px 0 0;
 }
 
 .sello--pendiente {
@@ -391,4 +178,60 @@
 
 .sello--rechazada {
     color: var(--rojo);
+}
+
+
+/* ---------- Bloque de usuario en el menú ---------- */
+.menu__fila {
+    /* align-items: center alinea verticalmente el enlace y el bloque del usuario */
+    align-items: center;
+}
+
+.menu__usuario {
+    /* margin-left: auto empuja este bloque hasta el extremo derecho de la barra
+       (toma todo el espacio sobrante a su izquierda) */
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    /* separación entre el nombre y el botón */
+    gap: 16px;
+    color: var(--blanco);
+}
+
+.menu__nombre {
+    /* flex en columna: el nombre arriba y el rol abajo */
+    display: flex;
+    flex-direction: column;
+    /* alineados a la derecha, pegados al botón */
+    text-align: right;
+    font-size: 15px;
+    line-height: 1.2;
+}
+
+.menu__rol {
+    font-size: 13px;
+    /* verde muy claro: el rol se lee como dato secundario */
+    color: #d6e8d4;
+}
+
+.menu__salir {
+    /* flex: el ícono y el texto en la misma línea, centrados */
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    /* botón transparente con borde blanco, igual que el botón de cerrar del aviso */
+    background: transparent;
+    color: var(--blanco);
+    border: 1px solid var(--blanco);
+    border-radius: 2px;
+    padding: 6px 12px;
+    font-size: 15px;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+/* al pasar el ratón: fondo blanco y texto verde, como la pestaña activa del menú */
+.menu__salir:hover {
+    background: var(--blanco);
+    color: var(--verde-900);
 }
