@@ -1,0 +1,17 @@
+# ============================================================
+# .gitignore de la raíz del repositorio NEXUS
+# Lista de archivos que Git no debe subir nunca.
+# Los .gitignore de AltasBajasFIEE y nexus-frontend siguen funcionando para sus carpetas.
+# ============================================================
+
+# Configuración de IntelliJ de cada computadora (ventanas, rutas locales, JDK)
+.idea/
+*.iml
+
+# Archivos con contraseñas o claves (variables de entorno): nunca se suben
+.env
+.env.*
+
+# Archivos que crea el sistema operativo
+.DS_Store
+Thumbs.db
