@@ -13,10 +13,10 @@ export default function MisSolicitudes({ solicitudes }) {
     return (
         <aside className="lateral">
             <h2 className="titulo-seccion">Mis solicitudes</h2>
-            <p className="conteo">{pendientes} en revision</p>
+            <p className="conteo">{pendientes} en revisión</p>
 
             {solicitudes.length === 0 && (
-                <p className="nota">Todavia no has enviado solicitudes.</p>
+                <p className="nota">Todavía no has enviado solicitudes.</p>
             )}
 
             {solicitudes.map((s) => (

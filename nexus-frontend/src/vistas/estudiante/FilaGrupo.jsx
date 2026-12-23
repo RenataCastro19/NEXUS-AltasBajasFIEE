@@ -25,7 +25,7 @@ export default function FilaGrupo({ grupo, alSolicitar }) {
                 <p key={h}>{h}</p>
                 ))}
                 <p className="renglon__salon">
-                    Salon {grupo.salon} - Cupo {grupo.cupoMax}
+                    Salón {grupo.salon} - Cupo {grupo.cupoMax}
                 </p>
             </div>
 

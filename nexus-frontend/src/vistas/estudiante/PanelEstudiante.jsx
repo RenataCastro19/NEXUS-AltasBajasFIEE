@@ -6,17 +6,14 @@
 * cuando llega los datos, muestra cuantos grupo hay y la lista de nrc y materias
 * */
 
-import {useState} from "react";
-import {useEffect} from "react";
-import {obtenerOferta, solicitarAlta, obtenerMisSolicitudes} from "../../api/estudianteApi.js";
-import {ID_PERIODO, ID_SECRETARIO_INICIAL} from "../../config.js";
-import {NOMBRE_PERIODO} from "../../config.js";
-import {ID_ALUMNO_INICIAL} from "../../config.js";
-import {MOMENTO_DEMO} from "../../config.js";
+import {useEffect, useState} from "react";
+import {obtenerMisSolicitudes, obtenerOferta, solicitarAlta} from "../../api/estudianteApi.js";
+import {ID_PERIODO, MOMENTO_DEMO, NOMBRE_PERIODO} from "../../config.js";
 import FilaGrupo from "./FilaGrupo.jsx";
 import "../../estilos/estudiante.css";
 import Aviso from "../../componentes/Aviso.jsx";
 import MisSolicitudes from "./MisSolicitudes.jsx";
+import { Search } from "lucide-react";
 
 
 export default function PanelEstudiante (){
@@ -34,6 +31,7 @@ export default function PanelEstudiante (){
     //las solciitudes del alumno, para columna mis solicitudes, empieza vacia
     const [solicitudes, setSolicitudes] = useState([]);
 
+    const [ busqueda, setBusqueda] = useState("");
 
     //efecto pedir la oferta al abrir la pantalla
     /*useEffect hace algo al abrir la pantalla,
@@ -47,7 +45,7 @@ export default function PanelEstudiante (){
                 //guarda la lista en el estado, react lo vuelve a dibujar y ahora si se ven los grupos
                 setGrupos(datos);
                 //pide las solciitudes del alumno y las guarda
-                const misSolicitudes = await obtenerMisSolicitudes(ID_ALUMNO_INICIAL);
+                const misSolicitudes = await obtenerMisSolicitudes();
                 setSolicitudes(misSolicitudes);
             } catch (e) {
                 //si pedir() lanzó error, se guarda un texto para mostrarlo
@@ -64,21 +62,26 @@ export default function PanelEstudiante (){
     /*ESE SE EJECUTA AL HACER CLICK EN "Solicitar alta" de un renglon */
     async function solicitar(grupo){
         try {
-            //envia la solicitud alumno de prueba, el grupo del renglon y la fecha simulada
-            await solicitarAlta(ID_ALUMNO_INICIAL, grupo.idGrupo, MOMENTO_DEMO);
+            //solo el grupo y la fehca simulada, el alumno va en el token
+            await solicitarAlta(grupo.idGrupo, MOMENTO_DEMO);
             //si llego aqui, el back respondio bien
             setAviso({
                 tipo: "ok",
                 texto:"Tu solicitud de " + grupo.nombreEE + " (NRC " + grupo.nrc + ") quedó pendiente de revisión"
-            })
+            });
 
-            //vuelve a pedir las solicitudes
-            setSolicitudes(await obtenerMisSolicitudes(ID_ALUMNO_INICIAL));
+            //vuelve a pedir las solicitudes para que aparezca la nueva
+            setSolicitudes(await obtenerMisSolicitudes());
         }catch (e) {
-            //falló
+            //falló, el back rechazo la solicitud
             setAviso({tipo: "error", texto: e.message });
         }
     }
+
+
+    const textoBuscado = busqueda.trim().toUpperCase();
+
+    const gruposVisibles = textoBuscado === "" ? grupos : grupos.filter((g) => g.nrc.toUpperCase().startsWith(textoBuscado));
 
 
     //ESTO ES LO QUE SE VE EN LA PANTALLA
@@ -92,12 +95,36 @@ export default function PanelEstudiante (){
             <div className="dos-columnas">
 
                 <section>
-                    <h2 className="titulo-section">Oferta de grupos</h2>
+                    <h2 className="titulo-seccion">Oferta de grupos</h2>
+
+                    <div className="buscador">
+                        <Search size={18} className="buscador__icono" aria-hidden="true" />
+                        <input
+                            type="search"
+                            className="buscador__campo"
+                            value={busqueda}
+                            onChange={(e) => setBusqueda(e.target.value)}
+                            placeholder="Buscar por NRC"
+                            maxLength={5}
+                            aria-label="Buscar grupo por NRC"
+                        />
+                    </div>
+
                     {cargando && <p>Cargando la oferta...</p>}
                     {error && <p>{error}</p>}
-                    <p className="conteo">{grupos.length} grupos</p>
+
+                    <p className="conteo">
+                        {textoBuscado === ""
+                            ? grupos.length + " grupos"
+                            :gruposVisibles.length + " de " + grupos.length + " grupos"}
+                    </p>
+
+                    {!cargando && textoBuscado !== "" && gruposVisibles.length === 0 && (
+                        <p className="nota">No hay ningún grupo con el NRC {textoBuscado}.</p>
+                    )}
+
                     <ul className="catalogo">
-                        {grupos.map((g) => (
+                        {gruposVisibles.map((g) => (
                             <FilaGrupo key={g.idGrupo} grupo={g} alSolicitar={() => solicitar(g)}/>
                         ))}
                     </ul>

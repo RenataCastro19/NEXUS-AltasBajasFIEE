@@ -1,16 +1,32 @@
+//aqui se definen las rutas, o sea que apntalal se dibuja en cada direccion
+
+
 import { Routes, Route, Navigate } from "react-router-dom";
 import Layout from "./componentes/Layout.jsx";
+import PantallaLogin from "./vistas/login/PantallaLogin.jsx";
 import PanelEstudiante from "./vistas/estudiante/PanelEstudiante.jsx";
 import PanelSecretario from "./vistas/secretario/PanelSecretario.jsx";
+import RutaProtegida from "./sesion/RutaProtegida.jsx";
 
 export default function App() {
     return (
         <Routes>
-            <Route element={<Layout />}>
-                <Route path="/estudiante" element={<PanelEstudiante />} />
-                <Route path="/secretario" element={<PanelSecretario />} />
-                <Route path="*" element={<Navigate to="/estudiante" replace />} />
+            <Route path="/login" element={<PantallaLogin/>}/>
+
+            <Route element={<RutaProtegida />}>
+                <Route element={<Layout />}>
+                    <Route element={<RutaProtegida tipo="ALUMNO" />}>
+                        <Route path="/estudiante" element={<PanelEstudiante />} />
+                    </Route>
+
+                    <Route element={<RutaProtegida tipo="SECRETARIO" />}>
+                        <Route path="/secretario" element={<PanelSecretario />} />
+                    </Route>
+
             </Route>
+
+            </Route>
+            <Route path="*" element={<Navigate to="/login" replace />} />
         </Routes>
     );
 }

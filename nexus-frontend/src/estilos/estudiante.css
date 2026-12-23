@@ -166,3 +166,40 @@
 }
 
 
+/* ---------- Buscador por NRC ---------- */
+.buscador {
+    /* relative: la lupa (absolute) se coloca respecto a este contenedor */
+    position: relative;
+    max-width: 320px;
+    margin: 16px 0 4px;
+}
+
+.buscador__icono {
+    /* la lupa encima del campo, a la izquierda y centrada en vertical */
+    position: absolute;
+    left: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--tinta-suave);
+    /* pointer-events: none: los clics pasan a través de la lupa y llegan al campo */
+    pointer-events: none;
+}
+
+.buscador__campo {
+    width: 100%;
+    box-sizing: border-box;
+    /* 36px a la izquierda: deja lugar para la lupa */
+    padding: 9px 12px 9px 36px;
+    font-size: 16px;
+    font-family: inherit;
+    color: var(--tinta);
+    background: var(--blanco);
+    border: 1px solid var(--linea);
+    border-radius: 2px;
+}
+
+.buscador__campo:focus {
+    outline: 2px solid var(--azul-700);
+    outline-offset: 1px;
+    border-color: var(--azul-700);
+}

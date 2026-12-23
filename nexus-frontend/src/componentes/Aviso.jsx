@@ -10,7 +10,7 @@ export default function Aviso({ aviso, alCerrar}) {
         <div className={"aviso aviso--" + aviso.tipo} role="status">
             <div className="contenedor aviso__fila">
             <p>
-                <strong>{aviso.tipo=== "ok" ? "Listo" : "No se pudo completar"}</strong>
+                <strong>{aviso.tipo=== "ok " ? "Listo " : "No se pudo completar "}</strong>
                 {aviso.texto}
             </p>
                 <button className="aviso__cerrar" onClick={alCerrar}>
