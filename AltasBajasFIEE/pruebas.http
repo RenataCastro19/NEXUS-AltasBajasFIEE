@@ -61,3 +61,140 @@ Authorization: Bearer {{tokenSecretario}}
 
 ### 9. Ruta de prueba vieja: debe responder 401, porque anyRequest().denyAll() la bloquea
 GET http://localhost:8080/prueba/creditos/1
+
+
+
+
+
+### R1. Lista de carreras: debe responder 200 con las 3 carreras
+GET http://localhost:8080/api/auth/registro/carreras
+
+### R2. Registro correcto: debe responder 200 con {"correo": "zS22019645@estudiantes.uv.mx"}
+### y el código debe aparecer en la consola de IntelliJ
+POST http://localhost:8080/api/auth/registro
+Content-Type: application/json
+
+{
+  "matricula": "zs22019645",
+  "nombre": "Alumno de Prueba Registro",
+  "idProgramaEducativo": 1,
+  "contrasena": "prueba1234"
+}
+
+### R3. Matrícula con formato incorrecto: debe responder 400
+POST http://localhost:8080/api/auth/registro
+Content-Type: application/json
+
+{
+  "matricula": "S123",
+  "nombre": "Prueba",
+  "idProgramaEducativo": 1,
+  "contrasena": "prueba1234"
+}
+
+### R4. Matrícula que ya tiene cuenta: debe responder 400 "Esa matrícula ya tiene una cuenta..."
+POST http://localhost:8080/api/auth/registro
+Content-Type: application/json
+
+{
+  "matricula": "S22019640",
+  "nombre": "Prueba",
+  "idProgramaEducativo": 1,
+  "contrasena": "prueba1234"
+}
+
+### R5. Contraseña muy corta: debe responder 400 "La contraseña debe tener entre 8 y 72 caracteres"
+POST http://localhost:8080/api/auth/registro
+Content-Type: application/json
+
+{
+  "matricula": "S22019646",
+  "nombre": "Prueba",
+  "idProgramaEducativo": 1,
+  "contrasena": "123"
+}
+
+### R6. Código equivocado: debe responder 400 "El código no es correcto."
+POST http://localhost:8080/api/auth/registro/confirmar
+Content-Type: application/json
+
+{
+  "matricula": "S22019645",
+  "codigo": "000000"
+}
+
+### R7. Reenviar de inmediato: debe responder 400 "Espera un minuto antes de pedir otro código."
+POST http://localhost:8080/api/auth/registro/reenviar
+Content-Type: application/json
+
+{
+  "matricula": "S22019645"
+}
+
+### R8. Reenviar después de 60 segundos: debe responder 200 y salir un código NUEVO en la consola
+POST http://localhost:8080/api/auth/registro/reenviar
+Content-Type: application/json
+
+{
+  "matricula": "S22019645"
+}
+
+### R9. Confirmar con el código correcto: debe responder 200 con el mensaje de cuenta creada
+### CAMBIA 123456 por el código más reciente que salió en la consola
+POST http://localhost:8080/api/auth/registro/confirmar
+Content-Type: application/json
+
+{
+  "matricula": "S22019645",
+  "codigo": "542912"
+}
+
+### R10. Login con la cuenta nueva: debe responder 200 con tipo ALUMNO
+POST http://localhost:8080/api/auth/login
+Content-Type: application/json
+
+{
+  "matricula": "S22019645",
+  "contrasena": "prueba1234"
+}
+
+### R11. Confirmar otra vez: debe responder 400 "No hay un registro pendiente...", porque el código ya se usó y se borró
+POST http://localhost:8080/api/auth/registro/confirmar
+Content-Type: application/json
+
+{
+  "matricula": "S22019645",
+  "codigo": "123456"
+}
+
+
+
+
+
+### P1. Registro nuevo para probar la espera: debe responder 200
+POST http://localhost:8080/api/auth/registro
+Content-Type: application/json
+
+{
+  "matricula": "S22019647",
+  "nombre": "Prueba Espera",
+  "idProgramaEducativo": 1,
+  "contrasena": "prueba1234"
+}
+
+### P2. Código equivocado: debe responder 400 y dejar Intentos en 1
+POST http://localhost:8080/api/auth/registro/confirmar
+Content-Type: application/json
+
+{
+  "matricula": "S22019647",
+  "codigo": "000000"
+}
+
+### P3. Reenviar enseguida (antes de 60 s desde P1): debe responder 400 "Espera un minuto antes de pedir otro código."
+POST http://localhost:8080/api/auth/registro/reenviar
+Content-Type: application/json
+
+{
+  "matricula": "S22019647"
+}

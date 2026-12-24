@@ -65,9 +65,11 @@ public class Alumno {
         this.programaEducativo = programaEducativo;
     }
 
-
     public String getContrasena(){
         return contrasena;
+    }
+    public void setContrasena(String contrasena) {
+        this.contrasena = contrasena;
     }
 
 }

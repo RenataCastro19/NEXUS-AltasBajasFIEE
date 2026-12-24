@@ -172,3 +172,21 @@ CREATE TABLE Notificacion(
 GRANT USAGE ON SCHEMA public TO nexus_app;
 GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA public TO nexus_app;
 GRANT USAGE, SELECT ON ALL SEQUENCES IN SCHEMA public TO nexus_app;
+
+
+CREATE TABLE CodigoVerificacion(
+	IdCodigo SERIAL PRIMARY KEY,
+	Matricula VARCHAR(9) NOT NULL,
+	Proposito VARCHAR(15) NOT NULL CHECK (Proposito IN ('REGISTRO', 'RECUPERAR')),
+	CodigoHash VARCHAR(100) NOT NULL,
+	NombreAlumno VARCHAR(200),
+	IdProgramaEducativo INTEGER,
+	ContrasenaHash VARCHAR(100),
+	FechaCreacion TIMESTAMP NOT NULL,
+	FechaExpira TIMESTAMP NOT NULL,
+	Intentos INTEGER NOT NULL DEFAULT 0,
+	FOREIGN KEY (IdProgramaEducativo) REFERENCES ProgramaEducativo(IdProgramaEducativo)
+);
+
+GRANT SELECT, INSERT, UPDATE, DELETE ON CodigoVerificacion TO nexus_app;
+GRANT USAGE, SELECT ON SEQUENCE codigoverificacion_idcodigo_seq TO nexus_app;
