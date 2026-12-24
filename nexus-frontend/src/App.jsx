@@ -7,11 +7,14 @@ import PantallaLogin from "./vistas/login/PantallaLogin.jsx";
 import PanelEstudiante from "./vistas/estudiante/PanelEstudiante.jsx";
 import PanelSecretario from "./vistas/secretario/PanelSecretario.jsx";
 import RutaProtegida from "./sesion/RutaProtegida.jsx";
+import PantallaRegistro from "./vistas/login/PantallaRegistro.jsx";
+
 
 export default function App() {
     return (
         <Routes>
             <Route path="/login" element={<PantallaLogin/>}/>
+            <Route path="/registro" element={<PantallaRegistro/>}/>
 
             <Route element={<RutaProtegida />}>
                 <Route element={<Layout />}>
@@ -22,8 +25,8 @@ export default function App() {
                     <Route element={<RutaProtegida tipo="SECRETARIO" />}>
                         <Route path="/secretario" element={<PanelSecretario />} />
                     </Route>
-
             </Route>
+
 
             </Route>
             <Route path="*" element={<Navigate to="/login" replace />} />

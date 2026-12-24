@@ -64,7 +64,8 @@
     margin-bottom: 4px;
 }
 
-.campo input {
+.campo input,
+.campo select {
     width: 100%;
     box-sizing: border-box;
     border: none;
@@ -76,7 +77,8 @@
     color: var(--tinta);
 }
 
-.campo input:focus {
+.campo input:focus,
+.campo select:focus{
     outline: none;
     border-bottom: 2px solid var(--azul-700);
 }
