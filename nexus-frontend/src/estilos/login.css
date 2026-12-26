@@ -163,3 +163,42 @@
         display: none;
     }
 }
+
+.login__texto {
+    text-align: left;
+    font-size: 15px;
+    color: var(--tinta-suave);
+    margin: 0 0 24px;
+}
+
+.campo__codigo {
+    text-align: center;
+    font-size: 24px !important;
+    letter-spacing: 0.4em;
+}
+
+.login__aviso {
+    text-align: left;
+    margin: 0 0 18px;
+    padding: 10px 12px;
+    background: var(--verde-50);
+    border: 1px solid var(--verde-700);
+    color: var(--verde-800);
+    font-size: 15px;
+}
+
+.login__reenviar {
+    background: none;
+    border: none;
+    padding: 0;
+    margin-top: 18px;
+    font-family: inherit;
+    font-size: 16px;
+    color: var(--azul-700);
+    cursor: pointer;
+}
+
+.login__reenviar:disabled {
+    color: var(--tinta-suave);
+    cursor: default;
+}

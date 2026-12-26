@@ -200,7 +200,7 @@ export default function PantallaRegistro() {
                 </div>
 
                 <p className="login__pie">
-                    © {new Date().getFullYear()} Universidad Veracruzana. Facultad de Ingeniería Eléctrica y Electrónica.
+                    {new Date().getFullYear()} Universidad Veracruzana. Facultad de Ingeniería Eléctrica y Electrónica.
                 </p>
             </section>
         </main>

@@ -8,13 +8,14 @@ import PanelEstudiante from "./vistas/estudiante/PanelEstudiante.jsx";
 import PanelSecretario from "./vistas/secretario/PanelSecretario.jsx";
 import RutaProtegida from "./sesion/RutaProtegida.jsx";
 import PantallaRegistro from "./vistas/login/PantallaRegistro.jsx";
-
+import PantallaConfirmarCodigo from "./vistas/login/PantallaConfirmarCodigo.jsx";
 
 export default function App() {
     return (
         <Routes>
             <Route path="/login" element={<PantallaLogin/>}/>
             <Route path="/registro" element={<PantallaRegistro/>}/>
+            <Route path="/registro/confirmar" element={<PantallaConfirmarCodigo />} />
 
             <Route element={<RutaProtegida />}>
                 <Route element={<Layout />}>

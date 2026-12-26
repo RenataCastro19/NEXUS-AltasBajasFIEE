@@ -3,7 +3,7 @@
 
 
 import { useState } from "react";
-import { Link, Navigate, useNavigate } from "react-router-dom";
+import { Link, Navigate, useLocation, useNavigate } from "react-router-dom";
 import { iniciarSesion } from "../../api/authApi.js";
 import { useSesion } from "../../sesion/SesionContext.jsx";
 import { Eye, EyeOff } from "lucide-react";
@@ -19,7 +19,10 @@ export default function PantallaLogin() {
     //de la sesion compartida , la sesion actual y la funcion para iniciar
     const { sesion, iniciar } = useSesion();
     //funcion para cambiar de pantalla desde el codigo
-    const navegar = useNavigate();
+    const navegar = useNavigate()
+    //lee el mensaje que manda la pantalla del codigo cuando se crea la cuenta, si no hay queda vacio
+    const location= useLocation();
+    const mensajeRegistro= location.state?.mensaje || "";
 
     //estos son los estados del formulario
 
@@ -114,7 +117,7 @@ export default function PantallaLogin() {
                             </div>
                             <p className="campo__ayuda">Es tu contraseña de NEXUS, no la de tu cuenta institucional.</p>
                         </div>
-
+                        {mensajeRegistro && <p className="login__aviso">{mensajeRegistro}</p>}
                         {error && <p className="login__error">{error}</p>}
 
                         <button className="boton boton--verde login__boton" type="submit" disabled={enviando}>
@@ -129,7 +132,7 @@ export default function PantallaLogin() {
                 </div>
 
                 <p className="login__pie">
-                    © {new Date().getFullYear()} Universidad Veracruzana. Facultad de Ingeniería Eléctrica y Electrónica.
+                    {new Date().getFullYear()} Universidad Veracruzana. Facultad de Ingeniería Eléctrica y Electrónica.
                 </p>
             </section>
         </main>
