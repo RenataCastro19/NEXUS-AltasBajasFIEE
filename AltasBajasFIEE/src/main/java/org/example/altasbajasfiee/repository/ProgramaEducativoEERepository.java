@@ -6,6 +6,7 @@ import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import org.example.altasbajasfiee.model.EstadoInscripcion;
 
+import java.util.Optional;
 
 
 public interface ProgramaEducativoEERepository extends JpaRepository<ProgramaEducativoEE, Integer> {
@@ -41,5 +42,6 @@ public interface ProgramaEducativoEERepository extends JpaRepository<ProgramaEdu
                                            @Param("idPeriodo") Integer idPeriodo);
 
 
+    Optional<ProgramaEducativoEE> findByProgramaEducativoIdProgramaEducativoAndExperienciaEducativaIdEE(Integer idPrograma, Integer idEE);
 
 }

@@ -198,3 +198,192 @@ Content-Type: application/json
 {
   "matricula": "S22019647"
 }
+
+
+
+
+
+
+### ============ HORARIO DECLARADO ============
+
+### H0. Login del alumno de prueba (Informática, sin materias). Guarda el token
+POST http://localhost:8080/api/auth/login
+Content-Type: application/json
+
+{
+  "matricula": "S22019645",
+  "contrasena": "prueba1234"
+}
+
+> {% client.global.set("tokenAlumno", response.body.token); %}
+
+### H1. Ver horario vacío: 200 con confirmado false, creditos 0, materias []
+GET http://localhost:8080/api/alumnos/yo/horario
+Authorization: Bearer {{tokenAlumno}}
+
+### H2. Confirmar sin materias y sin motivo: 400 "Agrega al menos una materia o indica por qué..."
+POST http://localhost:8080/api/alumnos/yo/horario/confirmar
+Authorization: Bearer {{tokenAlumno}}
+Content-Type: application/json
+
+{}
+
+### H3. NRC vacío: 400 "Escribe un NRC."
+POST http://localhost:8080/api/alumnos/yo/horario
+Authorization: Bearer {{tokenAlumno}}
+Content-Type: application/json
+
+{ "nrc": "   " }
+
+### H4. NRC que no existe: 400 "No existe el NRC 99999 en el periodo 202701."
+POST http://localhost:8080/api/alumnos/yo/horario
+Authorization: Bearer {{tokenAlumno}}
+Content-Type: application/json
+
+{ "nrc": "99999" }
+
+### H5. Agregar Cálculo de una Variable (lun-vie 08:00): 200, creditos 8
+### (con espacios a propósito, para probar que se limpian)
+POST http://localhost:8080/api/alumnos/yo/horario
+Authorization: Bearer {{tokenAlumno}}
+Content-Type: application/json
+
+{ "nrc": " 14207 " }
+
+### H6. El mismo NRC otra vez: 400 "Ya agregaste ese NRC."
+POST http://localhost:8080/api/alumnos/yo/horario
+Authorization: Bearer {{tokenAlumno}}
+Content-Type: application/json
+
+{ "nrc": "14207" }
+
+### H7. Otro grupo de Cálculo de una Variable (11:00): 400 "Ya tienes otro grupo de esa materia (NRC 14207)."
+POST http://localhost:8080/api/alumnos/yo/horario
+Authorization: Bearer {{tokenAlumno}}
+Content-Type: application/json
+
+{ "nrc": "14225" }
+
+### H8. Geometría Analítica a las 08:00: 400 "Ese grupo choca en horario con Cálculo de una Variable (NRC 14207)."
+POST http://localhost:8080/api/alumnos/yo/horario
+Authorization: Bearer {{tokenAlumno}}
+Content-Type: application/json
+
+{ "nrc": "14210" }
+
+### H9. Física (11:00): 200, creditos 16
+POST http://localhost:8080/api/alumnos/yo/horario
+Authorization: Bearer {{tokenAlumno}}
+Content-Type: application/json
+
+{ "nrc": "24729" }
+
+### H10. Quitar Física. CAMBIA 0 por el idInscripcion de Física que salió en H9: 200, creditos 8
+DELETE http://localhost:8080/api/alumnos/yo/horario/0
+Authorization: Bearer {{tokenAlumno}}
+
+### H11. Quitar una inscripción que no existe: 400 "Esa materia no está en tu horario."
+DELETE http://localhost:8080/api/alumnos/yo/horario/999999
+Authorization: Bearer {{tokenAlumno}}
+
+### H12. Llenar el horario hasta 94 créditos para probar el máximo.
+### Corre estas nueve seguidas; todas deben dar 200. Al final creditos debe ser 94.
+### Física (11:00, 8) → 16
+POST http://localhost:8080/api/alumnos/yo/horario
+Authorization: Bearer {{tokenAlumno}}
+Content-Type: application/json
+
+{ "nrc": "24729" }
+
+### Experiencia Recepcional (12:00, 12) → 28
+POST http://localhost:8080/api/alumnos/yo/horario
+Authorization: Bearer {{tokenAlumno}}
+Content-Type: application/json
+
+{ "nrc": "32605" }
+
+### Matemáticas Discretas (13:00, 8) → 36
+POST http://localhost:8080/api/alumnos/yo/horario
+Authorization: Bearer {{tokenAlumno}}
+Content-Type: application/json
+
+{ "nrc": "19615" }
+
+### Probabilidad y Estadística (14:00, 8) → 44
+POST http://localhost:8080/api/alumnos/yo/horario
+Authorization: Bearer {{tokenAlumno}}
+Content-Type: application/json
+
+{ "nrc": "14238" }
+
+### Métodos Numéricos (15:00, 6) → 50
+POST http://localhost:8080/api/alumnos/yo/horario
+Authorization: Bearer {{tokenAlumno}}
+Content-Type: application/json
+
+{ "nrc": "22912" }
+
+### Microprocesadores y Microcontroladores (16:00, 8) → 58
+POST http://localhost:8080/api/alumnos/yo/horario
+Authorization: Bearer {{tokenAlumno}}
+Content-Type: application/json
+
+{ "nrc": "23441" }
+
+### Estadía Profesional (martes 17:00, 16) → 74
+POST http://localhost:8080/api/alumnos/yo/horario
+Authorization: Bearer {{tokenAlumno}}
+Content-Type: application/json
+
+{ "nrc": "32722" }
+
+### Servicio Social (18:00, 12) → 86
+POST http://localhost:8080/api/alumnos/yo/horario
+Authorization: Bearer {{tokenAlumno}}
+Content-Type: application/json
+
+{ "nrc": "32653" }
+
+### Álgebra Lineal (20:00, 8) → 94
+POST http://localhost:8080/api/alumnos/yo/horario
+Authorization: Bearer {{tokenAlumno}}
+Content-Type: application/json
+
+{ "nrc": "18098" }
+
+### H13. Acreditación del Idioma Inglés (2 créditos, sin horario): 94 + 2 = 96
+### 400 "Con esta materia pasarías de 95 créditos."
+POST http://localhost:8080/api/alumnos/yo/horario
+Authorization: Bearer {{tokenAlumno}}
+Content-Type: application/json
+
+{ "nrc": "48568" }
+
+### H14. Confirmar con materias (el motivo se ignora): 200 con confirmado true
+POST http://localhost:8080/api/alumnos/yo/horario/confirmar
+Authorization: Bearer {{tokenAlumno}}
+Content-Type: application/json
+
+{ "motivo": "UO" }
+
+### H15. Agregar después de confirmar: 400 "Tu horario ya está confirmado..."
+POST http://localhost:8080/api/alumnos/yo/horario
+Authorization: Bearer {{tokenAlumno}}
+Content-Type: application/json
+
+{ "nrc": "99403" }
+
+### H16. Confirmar otra vez: 400 "Tu horario ya está confirmado."
+POST http://localhost:8080/api/alumnos/yo/horario/confirmar
+Authorization: Bearer {{tokenAlumno}}
+Content-Type: application/json
+
+{}
+
+### H17. Sin token: 401
+GET http://localhost:8080/api/alumnos/yo/horario
+
+
+
+
+

@@ -25,4 +25,13 @@ public interface InscripcionRepository extends JpaRepository<Inscripcion, Intege
     boolean tieneMateria(@Param("idAlumno") Integer idAlumno,
                          @Param("idEE") Integer idEE,
                          @Param("estados")List<EstadoInscripcion> estados);
+
+
+    //inscripciones declaradas por un alumno en un periodo
+    List<Inscripcion> findByAlumnoIdAlumnoAndGrupoPeriodoIdPeriodoAndDeclaradaTrue(Integer idAlumno, Integer idPeriodo);
+
+
+
+
+
 }

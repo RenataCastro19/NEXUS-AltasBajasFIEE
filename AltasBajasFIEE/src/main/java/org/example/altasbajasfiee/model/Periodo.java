@@ -21,6 +21,9 @@ public class Periodo {
     @Column(name = "fechafin", nullable = false)
     private LocalDate fechaFin;
 
+    @Column(name = "activo", nullable = false)
+    private Boolean activo = false;
+
     public Periodo(){
 
     }
@@ -53,4 +56,11 @@ public class Periodo {
         this.fechaFin = fechaFin;
     }
 
+    public Boolean getActivo(){
+        return activo;
+    }
+
+    public void setActivo(Boolean activo){
+        this.activo = activo;
+    }
 }

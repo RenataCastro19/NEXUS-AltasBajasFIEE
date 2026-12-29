@@ -23,7 +23,11 @@ public class Inscripcion {
     @JoinColumn(name="idgrupo", nullable = false)
     private Grupo grupo;
 
+    @Column(name = "declarada", nullable = false)
+    private Boolean declarada = false;
 
+    @Column(name = "verificada", nullable = false)
+    private Boolean verificada = false;
 
     public Inscripcion(){
 
@@ -56,4 +60,21 @@ public class Inscripcion {
     public void setGrupo(Grupo grupo){
         this.grupo= grupo;
     }
+
+    public Boolean getDeclarada(){
+        return declarada;
+    }
+
+    public void setDeclarada(Boolean declarada){
+        this.declarada = declarada;
+    }
+
+    public Boolean getVerificada(){
+        return verificada;
+    }
+
+    public void setVerificada(Boolean verificada){
+        this.verificada = verificada;
+    }
+
 }
