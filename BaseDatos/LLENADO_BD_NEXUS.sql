@@ -331,6 +331,10 @@ VALUES('202301', '2022-08-15', '2023-01-31'),
 		('202651', '2026-02-15', '2026-07-15'),
 		('202701', '2026-08-15', '2027-01-31');
 
+
+-- periodo actual del sistema (solo uno puede estar activo)
+UPDATE Periodo SET Activo = TRUE WHERE NombrePeriodo = '202701';
+
 INSERT INTO Rol (NombreRol)
 VALUES('SECRETARIO'),
 		('PROFESOR');
@@ -461,7 +465,7 @@ VALUES(1, 2),
 		(60, 2);
 
 INSERT INTO TipoBloqueCreditos (NombreBloqueCreditos, CreditosMin, CreditosMax)
-VALUES('Alumnos con cero créditos (ingreso)', 0, 0),
+VALUES('Cero créditos justificados (UO, baja temporal o sin inscripción el periodo anterior)', 0, 0),
 		('Alumnos entre 0 (otras causas) y 31 créditos', 0, 31),
 		('Alumnos con 32 o más créditos', 32, NULL),
 		('Bajas (todos los alumnos)', NULL, NULL);

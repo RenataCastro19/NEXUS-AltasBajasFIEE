@@ -23,8 +23,11 @@ CREATE TABLE Periodo(
 	IdPeriodo SERIAL PRIMARY KEY,
 	NombrePeriodo VARCHAR(100) NOT NULL,
 	FechaInicio DATE NOT NULL,
-	FechaFin DATE NOT NULL
+	FechaFin DATE NOT NULL,
+	Activo BOOLEAN NOT NULL DEFAULT FALSE
 );
+-- solo puede haber un periodo activo a la vez
+CREATE UNIQUE INDEX periodo_un_solo_activo ON Periodo (Activo) WHERE Activo;
 
 CREATE TABLE ProgramaEducativo(
 	IdProgramaEducativo SERIAL PRIMARY KEY,
@@ -119,6 +122,8 @@ CREATE TABLE Inscripcion(
 	IdAlumno INTEGER NOT NULL,
 	IdGrupo INTEGER NOT NULL,
 	Estado VARCHAR(15) NOT NULL CHECK (Estado IN ('CURSANDO', 'APROBADA', 'REPROBADA', 'BAJA')),
+	Declarada BOOLEAN NOT NULL DEFAULT FALSE,
+	Verificada BOOLEAN NOT NULL DEFAULT FALSE,
 	FOREIGN KEY (IdAlumno) REFERENCES Alumno(IdAlumno),
 	FOREIGN KEY (IdGrupo) REFERENCES Grupo(IdGrupo),
 	UNIQUE (IdAlumno, IdGrupo)
@@ -169,6 +174,22 @@ CREATE TABLE Notificacion(
 	FOREIGN KEY (IdSolicitudDetalle) REFERENCES SolicitudDetalle(IdSolicitudDetalle)
 );
 
+
+CREATE TABLE DeclaracionHorario(
+	IdDeclaracion SERIAL PRIMARY KEY,
+	IdAlumno INTEGER NOT NULL,
+	IdPeriodo INTEGER NOT NULL,
+	FechaConfirmacion TIMESTAMP NOT NULL,
+	-- solo si no tiene materias inscritas; si tiene materias queda NULL
+	MotivoCeroCreditos VARCHAR(15) CHECK (MotivoCeroCreditos IN ('UO', 'BAJA_TEMPORAL', 'NO_INSCRITO', 'OTRO')),
+	-- la secretaría lo autoriza para entrar en el bloque 1
+	AutorizadoBloque1 BOOLEAN NOT NULL DEFAULT FALSE,
+	FOREIGN KEY (IdAlumno) REFERENCES Alumno(IdAlumno),
+	FOREIGN KEY (IdPeriodo) REFERENCES Periodo(IdPeriodo),
+	-- un alumno confirma una sola vez por periodo
+	UNIQUE (IdAlumno, IdPeriodo)
+);
+
 GRANT USAGE ON SCHEMA public TO nexus_app;
 GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA public TO nexus_app;
 GRANT USAGE, SELECT ON ALL SEQUENCES IN SCHEMA public TO nexus_app;
@@ -190,3 +211,5 @@ CREATE TABLE CodigoVerificacion(
 
 GRANT SELECT, INSERT, UPDATE, DELETE ON CodigoVerificacion TO nexus_app;
 GRANT USAGE, SELECT ON SEQUENCE codigoverificacion_idcodigo_seq TO nexus_app;
+
+
