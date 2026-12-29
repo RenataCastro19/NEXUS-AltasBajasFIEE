@@ -2,6 +2,8 @@ package org.example.altasbajasfiee.repository;
 
 import org.example.altasbajasfiee.model.Grupo;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
 
 import java.util.List;
 import java.util.Optional;
@@ -15,6 +17,12 @@ public interface GrupoRepository extends JpaRepository<Grupo, Integer> {
     //busca un grupo por su NRC dentro de un periodo
     Optional<Grupo> findByNrcAndPeriodoIdPeriodo(String nrc, Integer idPeriodo);
 
+    //revisa si el grupo nrc se ofrece a la carrera indicada
+    @Query(value = "SELECT COUNT(*) > 0 FROM GrupoProgramaEducativo " +
+    "WHERE IdGrupo = :idGrupo AND IdProgramaEducativo = :idPrograma",
+    nativeQuery = true)
+
+    boolean seOfreceACarrera(@Param("idGrupo") Integer idGrupo, @Param("idPrograma") Integer idPrograma);
 
 
 }

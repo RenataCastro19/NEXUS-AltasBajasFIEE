@@ -387,3 +387,25 @@ GET http://localhost:8080/api/alumnos/yo/horario
 
 
 
+
+
+
+
+### H18. NRC de Circuitos Lógicos de Mecatrónica, con alumno de Informática: 400 "El NRC 32566 no corresponde a tu carrera..."
+POST http://localhost:8080/api/alumnos/yo/horario
+Authorization: Bearer {{tokenAlumno}}
+Content-Type: application/json
+
+{ "nrc": "32566" }
+
+### H19. El de Informática de la misma materia: 200
+POST http://localhost:8080/api/alumnos/yo/horario
+Authorization: Bearer {{tokenAlumno}}
+Content-Type: application/json
+
+{ "nrc": "32569" }
+
+
+
+
+

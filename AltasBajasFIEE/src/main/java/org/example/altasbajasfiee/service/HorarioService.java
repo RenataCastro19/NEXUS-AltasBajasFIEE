@@ -99,6 +99,10 @@ public class HorarioService {
         Grupo grupo = grupoRepository.findByNrcAndPeriodoIdPeriodo(nrc, periodo.getIdPeriodo())
                 .orElseThrow(() ->new ReglaNegocioException("No existe el NRC " + nrc + " en el periodo " + periodo.getNombrePeriodo() + "."));
 
+        if(!grupoRepository.seOfreceACarrera(grupo.getIdGrupo(), alumno.getProgramaEducativo().getIdProgramaEducativo())){
+            throw new ReglaNegocioException("El NRC " + nrc + " no corresponde a tu carrera. Revisa que sea el NRC de tu programa educativo.");
+        }
+
         //las materias que ya agrego a su horario en este periodo
         List<Inscripcion> declaradas = inscripcionRepository.findByAlumnoIdAlumnoAndGrupoPeriodoIdPeriodoAndDeclaradaTrue(idAlumno, periodo.getIdPeriodo());
 
