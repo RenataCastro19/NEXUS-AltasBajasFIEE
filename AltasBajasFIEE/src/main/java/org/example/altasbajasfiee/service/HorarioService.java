@@ -217,6 +217,8 @@ public class HorarioService {
                     inscripcion.getIdInscripcion(),
                     grupo.getNrc(),
                     grupo.getExperienciaEducativa().getNombreEE(),
+                    grupo.getProfesor().getNombreUsuario(),
+                    grupo.getSalon(),
                     horario,
                     creditosDe(alumno, grupo)
             ));
