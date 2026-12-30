@@ -9,6 +9,8 @@ import PanelSecretario from "./vistas/secretario/PanelSecretario.jsx";
 import RutaProtegida from "./sesion/RutaProtegida.jsx";
 import PantallaRegistro from "./vistas/login/PantallaRegistro.jsx";
 import PantallaConfirmarCodigo from "./vistas/login/PantallaConfirmarCodigo.jsx";
+import PantallaHorario from "./vistas/estudiante/PantallaHorario.jsx";
+import RequiereHorario from "./sesion/RequiereHorario.jsx";
 
 export default function App() {
     return (
@@ -20,7 +22,13 @@ export default function App() {
             <Route element={<RutaProtegida />}>
                 <Route element={<Layout />}>
                     <Route element={<RutaProtegida tipo="ALUMNO" />}>
-                        <Route path="/estudiante" element={<PanelEstudiante />} />
+                        {/* el formulario del horario: solo pide sesion de alumno */}
+                        <Route path="/estudiante/horario" element={<PantallaHorario />} />
+
+                        {/* lo demas del alumno pide ademas que ya haya confirmado su horario */}
+                        <Route element={<RequiereHorario />}>
+                            <Route path="/estudiante" element={<PanelEstudiante />} />
+                        </Route>
                     </Route>
 
                     <Route element={<RutaProtegida tipo="SECRETARIO" />}>
