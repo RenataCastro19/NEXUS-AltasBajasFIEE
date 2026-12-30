@@ -24,7 +24,7 @@ export default function Encabezado() {
     return (
         <header className="encabezado">
             <div className="encabezado__franja">
-                <div className="contenedor">Región Veracruz · Facultad de Ingeniería Eléctrica y Electrónica</div>
+                <div className="contenedor">Región Veracruz  Facultad de Ingeniería Eléctrica y Electrónica</div>
             </div>
 
             <div className="contenedor encabezado__marca">
