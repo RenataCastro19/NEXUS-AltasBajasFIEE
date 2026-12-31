@@ -4,7 +4,7 @@
 * */
 
 
-export default function FilaGrupo({ grupo, alSolicitar }) {
+export default function FilaGrupo({ grupo, alSolicitar, puedeSolicitar }) {
     return (
 
         <li className= "renglon">
@@ -30,8 +30,11 @@ export default function FilaGrupo({ grupo, alSolicitar }) {
             </div>
 
             {/*COLUMNA 4 el boton*/}
+            {/*se desactiva el boton si la ventana del alumno esta cerrada*/}
             <div className="renglon__accion">
-                <button className="boton boton--verde" onClick={alSolicitar}>Solicitar alta </button>
+                <button className="boton boton--verde" onClick={alSolicitar} disabled={!puedeSolicitar}>
+                    Solicitar alta
+                </button>
             </div>
 
         </li>

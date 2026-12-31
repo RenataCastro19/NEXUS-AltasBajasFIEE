@@ -7,8 +7,7 @@
 * */
 
 import {useEffect, useState} from "react";
-import {obtenerMisSolicitudes, obtenerOferta, solicitarAlta} from "../../api/estudianteApi.js";
-import {ID_PERIODO, MOMENTO_DEMO, NOMBRE_PERIODO} from "../../config.js";
+import {obtenerMisSolicitudes, obtenerOferta, obtenerSituacion, solicitarAlta} from "../../api/estudianteApi.js";
 import FilaGrupo from "./FilaGrupo.jsx";
 import "../../estilos/estudiante.css";
 import Aviso from "../../componentes/Aviso.jsx";
@@ -33,6 +32,8 @@ export default function PanelEstudiante (){
 
     const [ busqueda, setBusqueda] = useState("");
 
+    const [situacion, setSituacion] = useState(null);
+
     //efecto pedir la oferta al abrir la pantalla
     /*useEffect hace algo al abrir la pantalla,
     recibe 2 cosas, una funcion de lo que quiere hacer y la lista de dependencias */
@@ -40,8 +41,12 @@ export default function PanelEstudiante (){
         //useEffect no acepta directamente una funcion async, asiq eu define una adentro
         async function cargar() {
             try {
+                //se pide situacion pq de ahi sale el periodo activo
+                const miSituacion = await obtenerSituacion();
+                //guarda la situacion para mostrar el recuadro y saber si puede solicitar
+                setSituacion(miSituacion);
                 //pide la oferta y espera a que el backend responda
-                const datos = await obtenerOferta(ID_PERIODO);
+                const datos = await obtenerOferta(miSituacion.idPeriodo);
                 //guarda la lista en el estado, react lo vuelve a dibujar y ahora si se ven los grupos
                 setGrupos(datos);
                 //pide las solciitudes del alumno y las guarda
@@ -59,11 +64,12 @@ export default function PanelEstudiante (){
 
     }, []);
 
+
     /*ESE SE EJECUTA AL HACER CLICK EN "Solicitar alta" de un renglon */
     async function solicitar(grupo){
         try {
-            //solo el grupo y la fehca simulada, el alumno va en el token
-            await solicitarAlta(grupo.idGrupo, MOMENTO_DEMO);
+            //solo el grupo, el alumno va en el token
+            await solicitarAlta(grupo.idGrupo);
             //si llego aqui, el back respondio bien
             setAviso({
                 tipo: "ok",
@@ -83,14 +89,37 @@ export default function PanelEstudiante (){
 
     const gruposVisibles = textoBuscado === "" ? grupos : grupos.filter((g) => g.nrc.toUpperCase().startsWith(textoBuscado));
 
+    //namas formato de la fecha y hora
+    function fecha(texto){
+        if(!texto) return "";
+        const [anio, mes, dia] = texto.split("-");
+        return dia + "/" + mes + "/" + anio;
+    }
+    function hora(texto){
+        return texto ? texto.slice(0, 5) : "";
+    }
 
     //ESTO ES LO QUE SE VE EN LA PANTALLA
     return(
         <div className="contenedor pagina">
             <Aviso aviso={aviso} alCerrar={() => setAviso(null)} />
             <h1>Altas de experiencias educativas</h1>
-            <p>Periodo {NOMBRE_PERIODO}. Elige el grupo que quieras cursar.</p>
+            <p>Periodo {situacion?.nombrePeriodo}. Elige el grupo que quieras cursar.</p>
 
+            {situacion && (
+                <div className={"situacion " + (situacion.ventanaAbierta ? "situacion--abierta" : "situacion--cerrada")}>
+                    <p><strong>{situacion.nombreBloque}</strong> - {situacion.creditosSemestre} créditos este periodo</p>
+                    {situacion.fechaInicio ? (
+                        <p>
+                            Tu ventana de altas: del {fecha(situacion.fechaInicio)} al {fecha(situacion.fechaFin)} a
+                            las {hora(situacion.horaLimite)}.{" "}
+                            <strong>{situacion.ventanaAbierta ? "Abierta" : "Cerrada"}</strong>
+                        </p>
+                    ) : (
+                        <p>La secretaría aún no publica las fechas de tu bloque.</p>
+                    )}
+                </div>
+            )}
             {/* dos columnoas la oferata y mis solciitudes del estudiante*/}
             <div className="dos-columnas">
 
@@ -125,7 +154,11 @@ export default function PanelEstudiante (){
 
                     <ul className="catalogo">
                         {gruposVisibles.map((g) => (
-                            <FilaGrupo key={g.idGrupo} grupo={g} alSolicitar={() => solicitar(g)}/>
+                            <FilaGrupo key={g.idGrupo}
+                                       grupo={g}
+                                       alSolicitar={() => solicitar(g)}
+                                        puedeSolicitar={situacion?.ventanaAbierta}
+                            />
                         ))}
                     </ul>
                 </section>

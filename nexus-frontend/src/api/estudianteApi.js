@@ -14,10 +14,13 @@ export function obtenerMisSolicitudes() {
     return pedir("/alumnos/yo/solicitudes");
 }
 
-// momento es la fecha simulada; si viene vacío, el backend usa la fecha real.
-export function solicitarAlta(idGrupo, momento) {
-    const parametro = momento ? "?momento=" + encodeURIComponent(momento) : "";
-    return pedir("/alumnos/yo/solicitudes" + parametro, {
+export function obtenerSituacion() {
+    return pedir("/alumnos/yo/situacion");
+}
+
+//pide un alta del grupo, el alumno va en el token y la hora la pone el servidor
+export function solicitarAlta(idGrupo) {
+    return pedir("/alumnos/yo/solicitudes", {
         method: "POST",
         //lo que viene en el body está en formato JSON
         headers: { "Content-Type": "application/json" },
