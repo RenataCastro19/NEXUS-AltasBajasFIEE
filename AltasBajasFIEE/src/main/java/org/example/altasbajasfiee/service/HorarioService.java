@@ -43,10 +43,12 @@ public class HorarioService {
     @Autowired
     private AlumnoService alumnoService;
 
+    @Autowired
+    private PeriodoService periodoService;
 
     //devuelve el periodo activo, si no hay devuevle error
     public Periodo periodoActivo(){
-        return periodoRepository.findByActivoTrue().orElseThrow(() -> new ReglaNegocioException("No hay un periodo activo. Avisa a la secretaría."));
+        return periodoService.periodoActivo();
     }
 
     //true si el alumno ya confirmo su horario de ese periodo

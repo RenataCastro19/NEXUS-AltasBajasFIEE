@@ -1,33 +1,34 @@
 package org.example.altasbajasfiee.controller;
+
 import org.example.altasbajasfiee.dto.SituacionInscripcionDTO;
+import org.example.altasbajasfiee.model.Periodo;
+import org.example.altasbajasfiee.seguridad.UsuarioSesion;
 import org.example.altasbajasfiee.service.BloqueService;
+import org.example.altasbajasfiee.service.PeriodoService;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.format.annotation.DateTimeFormat;
-import org.springframework.web.bind.annotation.*;
-import java.time.LocalDateTime;
-
-
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
 
 //clase que recibe la peticion de react y llama a obtenerSituacion
 @RestController //atiende peticiones web y devuelve json
 @RequestMapping("/api")
 public class SituacionController {
 
-
     @Autowired
     private BloqueService bloqueService;
 
-    @GetMapping("/alumnos/{idAlumno}/situacion")
-    public SituacionInscripcionDTO obtenerSituacion(@PathVariable Integer idAlumno, @RequestParam Integer idPeriodo,
-                                                    //lo de requires es pq el parametro es opcional, @DateTimeFormat le dice a spring com leer el texto de fecha y hora
-                                                    @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME) LocalDateTime momento){
+    @Autowired
+    private PeriodoService periodoService;
 
-        //si no se manda el momento, se usa el instante actual
-        if(momento == null){
-            momento = LocalDateTime.now();
-        }
+    //situacion del alumno que inicio sesion en el periodo activo
+    @GetMapping("/alumnos/yo/situacion")
+    public SituacionInscripcionDTO miSituacion(@AuthenticationPrincipal UsuarioSesion sesion) {
+        Periodo periodo=periodoService.periodoActivo();
+        //pide la situacion del alumno del token, en el periodo activo, con la hora del serivdor
+        return bloqueService.obtenerSituacion(sesion.id(), periodo.getIdPeriodo(), periodoService.ahora());
 
-        return bloqueService.obtenerSituacion(idAlumno, idPeriodo, momento);
     }
 
 

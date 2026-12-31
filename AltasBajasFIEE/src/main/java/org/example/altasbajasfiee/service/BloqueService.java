@@ -3,18 +3,22 @@ package org.example.altasbajasfiee.service;
 import org.example.altasbajasfiee.dto.SituacionInscripcionDTO;
 import org.example.altasbajasfiee.model.Alumno;
 import org.example.altasbajasfiee.model.HabilitadoBloque;
+import org.example.altasbajasfiee.model.Periodo;
 import org.example.altasbajasfiee.model.TipoBloqueCreditos;
 import org.example.altasbajasfiee.repository.HabilitadoBloqueRepository;
+import org.example.altasbajasfiee.repository.PeriodoRepository;
 import org.example.altasbajasfiee.repository.TipoBloqueCreditosRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.example.altasbajasfiee.exception.ReglaNegocioException;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
 import java.util.List;
 import java.util.Optional;
+
 
 @Service
 public class BloqueService {
@@ -28,6 +32,9 @@ public class BloqueService {
     @Autowired
     private HabilitadoBloqueRepository habilitadoBloqueRepository;
 
+    @Autowired
+    private PeriodoRepository periodoRepository;
+
     //metodo que determina en que bloque de altas esta, segun tus creditos del semestre
 
     @Transactional(readOnly = true)
@@ -37,7 +44,7 @@ public class BloqueService {
 
         List<TipoBloqueCreditos> bloques = tipoBloqueCreditosRepository.buscarBloquesPorCreditos(creditos);
         if (bloques.isEmpty()) {
-            throw new RuntimeException("no existe un bloque para esta cantidad de creditos");
+            throw new ReglaNegocioException("No existe un bloque para " + creditos + " créditos. Avisa a la secretaría.");
         }
         return bloques.get(0);
     }
@@ -76,6 +83,8 @@ public class BloqueService {
         if (alumno == null) {
             throw new RuntimeException("no existe un alumno con id " + idAlumno);
         }
+        //busca el periodo para mandar su nombre en la situacion
+        Periodo periodo= periodoRepository.findById(idPeriodo).orElseThrow(() -> new ReglaNegocioException("El periodo no existe"));
 
         //metodos que ya estan en AlumnoService
         Integer creditosAcumulados = alumnoService.calcularCreditosAcumulados(idAlumno);
@@ -110,7 +119,10 @@ public class BloqueService {
                 fechaInicio,
                 fechaFin,
                 horaLimite,
-                ventanaAbierta
+                ventanaAbierta,
+                periodo.getIdPeriodo(),
+                periodo.getNombrePeriodo(),
+                momento
         );
 
     }

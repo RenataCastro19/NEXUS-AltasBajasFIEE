@@ -405,7 +405,18 @@ Content-Type: application/json
 
 { "nrc": "32569" }
 
+### ============ SITUACIÓN DEL ALUMNO ============
 
+### S1. Situación del alumno de la sesión: 200 con idPeriodo 9, nombrePeriodo 202701, ahora 2026-08-21T10:00 y su bloque
+GET http://localhost:8080/api/alumnos/yo/situacion
+Authorization: Bearer {{tokenAlumno}}
+
+### S2. Sin token: 401
+GET http://localhost:8080/api/alumnos/yo/situacion
+
+### S3. La ruta vieja ya no existe: 403 (denyAll) o 404
+GET http://localhost:8080/api/alumnos/1/situacion?idPeriodo=9
+Authorization: Bearer {{tokenAlumno}}
 
 
 
