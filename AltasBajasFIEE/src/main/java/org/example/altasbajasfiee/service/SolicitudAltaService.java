@@ -36,17 +36,17 @@ public class SolicitudAltaService {
     @Autowired
     private SolicitudTramiteRepository solicitudTramiteRepository;
 
+    @Autowired
+    private PeriodoService periodoService;
 
     /*metodo que procesa la solicitud de ALTA de un alumno, Revisa las reglas en orden y si todas pasan
         guarda la solicitud como PENDIENTE. si una falla, lanza ReglaNegocioException y se deshace todo
     */
     @Transactional
-    public SolicitudDetalleDTO solicitarAlta(Integer idAlumno, Integer idGrupo, LocalDateTime momento) {
+    public SolicitudDetalleDTO solicitarAlta(Integer idAlumno, Integer idGrupo) {
 
-        //en caso de no ibtener momento, se asigna el tiempo de AHORITA
-        if (momento == null) {
-            momento = LocalDateTime.now();
-        }
+        //la hora la da el servidor
+        LocalDateTime momento = periodoService.ahora();
 
         //buscamso el alumno
         //orElseThrow() significa que si no hay alumno obtenido, lanza esta Excepcion, dentro va una expresion lambda

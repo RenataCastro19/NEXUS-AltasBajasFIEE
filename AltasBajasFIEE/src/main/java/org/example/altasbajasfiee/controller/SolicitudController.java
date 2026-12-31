@@ -6,11 +6,9 @@ import org.example.altasbajasfiee.dto.SolicitudDetalleDTO;
 import org.example.altasbajasfiee.seguridad.UsuarioSesion;
 import org.example.altasbajasfiee.service.SolicitudAltaService;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 
-import java.time.LocalDateTime;
 import java.util.List;
 
 @RestController
@@ -27,11 +25,9 @@ public class SolicitudController {
     // @AuthenticationPrincipal: Spring entrega el UsuarioSesion que el FiltroJwt sacó del token
     public SolicitudDetalleDTO solicitar(@AuthenticationPrincipal UsuarioSesion sesion,
                                          //el @RequestBody convierte el json del cuerpo de la peticion en un DTO de solcicitudAlts
-                                         @RequestBody SolicitudAltaDTO cuerpo,
-                                         //fecha y hora simulada para pruebas
-                                         @RequestParam(required =false) @DateTimeFormat(iso= DateTimeFormat.ISO.DATE_TIME) LocalDateTime momento){
+                                         @RequestBody SolicitudAltaDTO cuerpo){
         //sesion.id() es el IdAlumno de quien inicio sesion y nadie lo puede cambiar sin romper la firma del token
-        return solicitudAltaService.solicitarAlta(sesion.id(), cuerpo.getIdGrupo(), momento);
+        return solicitudAltaService.solicitarAlta(sesion.id(), cuerpo.getIdGrupo());
     }
 
     //VER MIS SOLICITUDES
