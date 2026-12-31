@@ -6,8 +6,8 @@
 
 import { pedir } from "./cliente";
 
-export function obtenerOferta(idPeriodo) {
-    return pedir("/periodos/" + idPeriodo + "/grupos");
+export function obtenerOferta() {
+    return pedir("/alumnos/yo/oferta");
 }
 
 export function obtenerMisSolicitudes() {

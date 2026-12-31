@@ -46,7 +46,7 @@ export default function PanelEstudiante (){
                 //guarda la situacion para mostrar el recuadro y saber si puede solicitar
                 setSituacion(miSituacion);
                 //pide la oferta y espera a que el backend responda
-                const datos = await obtenerOferta(miSituacion.idPeriodo);
+                const datos = await obtenerOferta();
                 //guarda la lista en el estado, react lo vuelve a dibujar y ahora si se ven los grupos
                 setGrupos(datos);
                 //pide las solciitudes del alumno y las guarda
