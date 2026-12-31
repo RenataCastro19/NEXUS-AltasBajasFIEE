@@ -24,6 +24,13 @@ public interface GrupoRepository extends JpaRepository<Grupo, Integer> {
 
     boolean seOfreceACarrera(@Param("idGrupo") Integer idGrupo, @Param("idPrograma") Integer idPrograma);
 
+    //grupos de un periodo que se ofrecen a una carrera, une grupo con grupoProgramaEducativo para que la bd filtre una sola consulta
+    @Query(value = "SELECT g.* FROM Grupo g " +
+            "JOIN GrupoProgramaEducativo gp ON gp.IdGrupo = g.IdGrupo " +
+            "WHERE g.IdPeriodo = :idPeriodo AND gp.IdProgramaEducativo = :idPrograma " +
+            "ORDER BY g.IdGrupo",
+            nativeQuery = true)
+    List<Grupo> ofertaDeCarrera(@Param("idPeriodo") Integer idPeriodo, @Param("idPrograma") Integer idPrograma);
 
 }
 

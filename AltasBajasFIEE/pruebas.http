@@ -420,3 +420,11 @@ Authorization: Bearer {{tokenAlumno}}
 
 
 
+### ============ OFERTA DEL ALUMNO ============
+
+### O1. Oferta del alumno: 200, menos de 167 grupos, todos de Informática del periodo 202701
+GET http://localhost:8080/api/alumnos/yo/oferta
+Authorization: Bearer {{tokenAlumno}}
+
+### O2. Sin token: 401
+GET http://localhost:8080/api/alumnos/yo/oferta
