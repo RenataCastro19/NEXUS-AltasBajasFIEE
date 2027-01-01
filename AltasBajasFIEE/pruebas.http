@@ -428,3 +428,49 @@ Authorization: Bearer {{tokenAlumno}}
 
 ### O2. Sin token: 401
 GET http://localhost:8080/api/alumnos/yo/oferta
+
+
+
+### ============ REGLAS DE ALTA ============
+
+### A1. Choque: Ecuaciones Diferenciales 14218 (10:00) choca con Álgebra Lineal: 400
+POST http://localhost:8080/api/alumnos/yo/solicitudes
+Authorization: Bearer {{tokenAlumno}}
+Content-Type: application/json
+
+{"idGrupo": 107}
+
+### A2. Otra carrera: Circuitos Lógicos de Mecatrónica 32566: 400 "no se ofrece a tu carrera"
+POST http://localhost:8080/api/alumnos/yo/solicitudes
+Authorization: Bearer {{tokenAlumno}}
+Content-Type: application/json
+
+{"idGrupo": 83}
+
+### A3. Periodo viejo: grupo 1 es del periodo 202301: 400 "no es del periodo actual"
+POST http://localhost:8080/api/alumnos/yo/solicitudes
+Authorization: Bearer {{tokenAlumno}}
+Content-Type: application/json
+
+{"idGrupo": 1}
+
+### A4. Ya la cursa: otro grupo de Cálculo de una Variable 14225: 400 "está siendo cursada"
+POST http://localhost:8080/api/alumnos/yo/solicitudes
+Authorization: Bearer {{tokenAlumno}}
+Content-Type: application/json
+
+{"idGrupo": 62}
+
+### A5. Correcta: Probabilidad y Estadística 14199 (18:00) no choca: 200 PENDIENTE
+POST http://localhost:8080/api/alumnos/yo/solicitudes
+Authorization: Bearer {{tokenAlumno}}
+Content-Type: application/json
+
+{"idGrupo": 181}
+
+### A6. La misma otra vez: 400 "ya tienes una solicitud pendiente"
+POST http://localhost:8080/api/alumnos/yo/solicitudes
+Authorization: Bearer {{tokenAlumno}}
+Content-Type: application/json
+
+{"idGrupo": 181}

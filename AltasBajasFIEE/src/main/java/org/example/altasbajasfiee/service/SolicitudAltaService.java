@@ -39,6 +39,9 @@ public class SolicitudAltaService {
     @Autowired
     private PeriodoService periodoService;
 
+    @Autowired
+    private HorarioService horarioService;
+
     /*metodo que procesa la solicitud de ALTA de un alumno, Revisa las reglas en orden y si todas pasan
         guarda la solicitud como PENDIENTE. si una falla, lanza ReglaNegocioException y se deshace todo
     */
@@ -55,9 +58,28 @@ public class SolicitudAltaService {
         Grupo grupo = grupoRepository.findById(idGrupo).orElseThrow(() -> new ReglaNegocioException("El grupo no existe"));
 
 
-        Integer idPeriodo = grupo.getPeriodo().getIdPeriodo();
+        Periodo periodo = periodoService.periodoActivo();
+        Integer idPeriodo = periodo.getIdPeriodo();
 
-        //REGLA: LA VENTANA DE INSCRIPCION DEL ALUMNO DEBE DE ESTAR ABIERTA
+        //el grupo debe ser del periodo activo
+
+        if(!grupo.getPeriodo().getIdPeriodo().equals(idPeriodo)){
+            throw new ReglaNegocioException("Ese grupo no es del periodo actual.");
+        }
+
+        //el alumno debe tener su horario confirmado
+        if(!horarioService.yaConfirmo(idAlumno, idPeriodo)){
+            throw new ReglaNegocioException("Primero confirma tu horario actual.");
+        }
+
+        //el grupo debe ofrecese a su carrera
+        if(!grupoRepository.seOfreceACarrera(grupo.getIdGrupo(), alumno.getProgramaEducativo().getIdProgramaEducativo())){
+            throw new ReglaNegocioException("Ese grupo no se ofrece a tu carrera.");
+
+        }
+
+
+        //la ventana de inscripcion del alumno debe de estar abierta
         //se reusa bloqueServive, pq este ya calcula el bloqeu del alumno y si hoy esta disponible la ventanan
         SituacionInscripcionDTO situacion = bloqueService.obtenerSituacion(idAlumno, idPeriodo, momento);
 
@@ -84,8 +106,11 @@ public class SolicitudAltaService {
             throw new ReglaNegocioException("Ya tienes una solicitud pendiente para ese grupo");
         }
 
+        //no debe de chocar con su horario ni pasar de 95 creditos
+        horarioService.revisarChoqueYCreditos(alumno, grupo, periodo);
 
-        //regla 5: hay cupo en el grupo?
+
+        //hay cupo en el grupo?
         //cuantas incripicones del grupo estan en estado CURSANDO
         long ocupados= inscripcionRepository.countByGrupoIdGrupoAndEstado(idGrupo,EstadoInscripcion.CURSANDO);
 
@@ -107,7 +132,7 @@ public class SolicitudAltaService {
                     //le asigna el alumno dueño de la carpeta de su tramite
                     nuevo.setAlumno(alumno);
                     //se le asigna el perido,tomado delg grupo que se pidio
-                    nuevo.setPeriodo(grupo.getPeriodo());
+                    nuevo.setPeriodo(periodo);
                     //se le pone fecha a la solicitud
                     nuevo.setFechaSolicitud(fecha);
                     //devuelve el objeto ya guardado, el id se genera en postgrest, es resultado de la lambda

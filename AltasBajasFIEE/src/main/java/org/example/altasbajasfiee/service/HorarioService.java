@@ -1,18 +1,17 @@
 package org.example.altasbajasfiee.service;
 
 
+import org.example.altasbajasfiee.dto.HorarioDTO;
+import org.example.altasbajasfiee.dto.MateriaHorarioDTO;
 import org.example.altasbajasfiee.exception.ReglaNegocioException;
 import org.example.altasbajasfiee.model.*;
 import org.example.altasbajasfiee.repository.*;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import java.util.List;
-import org.example.altasbajasfiee.dto.HorarioDTO;
-import org.example.altasbajasfiee.dto.MateriaHorarioDTO;
 
-import java.time.LocalDateTime;
 import java.util.ArrayList;
+import java.util.List;
 
 
 
@@ -78,6 +77,46 @@ public class HorarioService {
 
     }
 
+
+    //revisa que el grupo no choque con las materias que el alumno ya cursa en el periodo y con el no pase de MAX_CREDITOS
+    //lo usan el horario declarado y las siolicitudes de altas
+    public void revisarChoqueYCreditos(Alumno alumno, Grupo grupo, Periodo periodo){
+        //materias que el alumno cursa en el periodo osea declaras y altas ya aceptadas
+        List<Inscripcion> cursando = inscripcionRepository.findByAlumnoIdAlumnoAndGrupoPeriodoIdPeriodoAndEstado(alumno.getIdAlumno(), periodo.getIdPeriodo(), EstadoInscripcion.CURSANDO);
+        //lista e los dias y horas del grupo que quiera agregar
+        List<BloqueHorario> bloquesNuevos = bloqueHorarioRepository.findByGrupoIdGrupo(grupo.getIdGrupo());
+
+        //recorre una por una las materias ya cursa
+        for(Inscripcion existente : cursando){
+            //trae los dias y horas de la materia existente, una sola vez por materia
+            List<BloqueHorario> bloquesExistentes= bloqueHorarioRepository.findByGrupoIdGrupo(existente.getGrupo().getIdGrupo());
+            //recorre cada dia de clase de materia nueva
+            for (BloqueHorario nuevo : bloquesNuevos){
+                //compara contra cada dia de clase de la materia existente
+                for (BloqueHorario viejo : bloquesExistentes){
+                    //si chocan, avisa con que materia y nrc y no guarda nada
+                    if (seTraslapan(nuevo, viejo)) {
+
+                        throw new ReglaNegocioException("Ese grupo choca en horario con "
+                                + existente.getGrupo().getExperienciaEducativa().getNombreEE()
+                                + " (NRC " + existente.getGrupo().getNrc() + ").");
+                    }
+                }
+            }
+        }
+        //creditos que ya lleva en el semestre
+        int actuales = alumnoService.calcularCreditosDelSemestre(alumno.getIdAlumno(), periodo.getIdPeriodo());
+        //cuantos creditos vala la materia nueva en la carrera del alumno
+        int nuevos = creditosDe(alumno, grupo);
+        //si con la nueva materia pasa del maximo, se rechaza
+        if(actuales +  nuevos > MAX_CREDITOS){
+            throw new ReglaNegocioException("Con esta materia pasarías de " + MAX_CREDITOS + " créditos.");
+        }
+
+    }
+
+
+
     //agrega una materia al horario declarado del alumno, buscandola con el nrc en el periodo activo
     @Transactional
     public void declarar(Integer idAlumno, String nrcEscrito){
@@ -123,35 +162,8 @@ public class HorarioService {
 
         }
 
-        //lista de los dias y horas del grupo que quiere agregar
-        List<BloqueHorario> bloquesNuevos = bloqueHorarioRepository.findByGrupoIdGrupo(grupo.getIdGrupo());
-        //recorre una por una las materia que ya agrego
-        for(Inscripcion existente : declaradas){
-            //trae los dias y horas de la materia existente, una sola vez por materia
-            List<BloqueHorario> BloquesExistentes = bloqueHorarioRepository.findByGrupoIdGrupo(existente.getGrupo().getIdGrupo());
-            //recorre cada dias de clase de la materia nueva
-            for (BloqueHorario nuevo : bloquesNuevos){
-                //compara contra cada dia de clase de la materia existente
-                for (BloqueHorario viejo : BloquesExistentes){
-                    //si ese dia de la nueva materia choca con ese dia existente, avisa que materia y nrc choca y no guarda nada
-                    if (seTraslapan(nuevo, viejo)){
-                        throw new ReglaNegocioException("Ese grupo choca en horario con "
-                                + existente.getGrupo().getExperienciaEducativa().getNombreEE()
-                                + " (NRC " + existente.getGrupo().getNrc() + ").");
-                    }
-                }
-            }
-        }
-
-
-        //creditos que ya lleva en el semestre junto con los creditos de las materia que agrego
-        int actuales = alumnoService.calcularCreditosDelSemestre(idAlumno, periodo.getIdPeriodo());
-        //calcula cuantos creditos vale la materia nueva en la carrera del alumno
-        int nuevos = creditosDe(alumno, grupo);
-        //si con la nueva materia pasa del maximo de creditos, se rechaza
-        if(actuales + nuevos > MAX_CREDITOS) {
-            throw new ReglaNegocioException("Con esta materia pasarías de " + MAX_CREDITOS + " créditos.");
-        }
+        //revisa choque de horario y maximo de creditos
+        revisarChoqueYCreditos(alumno, grupo, periodo);
 
         //Ya paso todas las validaciones y crea la inscripcion
         Inscripcion inscripcion = new Inscripcion();
@@ -261,7 +273,7 @@ public class HorarioService {
         DeclaracionHorario declaracion = new DeclaracionHorario();
         declaracion.setAlumno(alumno);
         declaracion.setPeriodo(periodo);
-        declaracion.setFechaConfirmacion(LocalDateTime.now());
+        declaracion.setFechaConfirmacion(periodoService.ahora());
         declaracion.setMotivoCeroCreditos(motivo);
         //la guarda en la bd, queda fijo el horario
         declaracionHorarioRepository.save(declaracion);

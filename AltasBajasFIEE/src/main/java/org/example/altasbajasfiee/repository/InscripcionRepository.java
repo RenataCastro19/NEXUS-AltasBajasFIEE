@@ -30,8 +30,8 @@ public interface InscripcionRepository extends JpaRepository<Inscripcion, Intege
     //inscripciones declaradas por un alumno en un periodo
     List<Inscripcion> findByAlumnoIdAlumnoAndGrupoPeriodoIdPeriodoAndDeclaradaTrue(Integer idAlumno, Integer idPeriodo);
 
-
-
+    //inscripcion de un alumno en un periodo con cierto estado
+    List<Inscripcion> findByAlumnoIdAlumnoAndGrupoPeriodoIdPeriodoAndEstado(Integer alumnoIdAlumno, Integer grupoPeriodoIdPeriodo, EstadoInscripcion estado);
 
 
 }
