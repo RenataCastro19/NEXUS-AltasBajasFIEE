@@ -10,6 +10,7 @@ export default function TablaPendientes({ solicitudes, enProceso, alResolver}) {
             <thead>
             <tr>
                 <th>Folio</th>
+                <th>Matrícula</th>
                 <th>Alumno</th>
                 <th>Experiencia educativa</th>
                 <th>Tipo</th>
@@ -24,6 +25,7 @@ export default function TablaPendientes({ solicitudes, enProceso, alResolver}) {
                 return (
                     <tr key={s.idSolicitudDetalle}>
                         <td className="tabla__folio">{s.idSolicitudDetalle}</td>
+                        <td>{s.matricula}</td>
                         <td>{s.nombreAlumno}</td>
                         <td>
                             <strong>{s.nombreEE}</strong>

@@ -10,6 +10,7 @@ public class SolicitudDetalleDTO {
     public Integer idSolicitudDetalle;
     public Integer idAlumno;
     private String nombreAlumno;
+    private String matricula;
     private Integer idGrupo;
     private String nrc;
     private String nombreEE;
@@ -24,6 +25,7 @@ public class SolicitudDetalleDTO {
         this.idSolicitudDetalle = d.getIdSolicitudDetalle();
         this.idAlumno= d.getSolicitudTramite().getAlumno().getIdAlumno();
         this.nombreAlumno=d.getSolicitudTramite().getAlumno().getNombreAlumno();
+        this.matricula =d.getSolicitudTramite().getAlumno().getMatriculaAlumno();
         this.idGrupo=d.getGrupo().getIdGrupo();
         this.nrc=d.getGrupo().getNrc();
         this.nombreEE=d.getGrupo().getExperienciaEducativa().getNombreEE();
@@ -65,6 +67,10 @@ public class SolicitudDetalleDTO {
     }
     public LocalDate getFechaSolucion(){
         return fechaSolucion;
+    }
+
+    public String getMatricula(){
+        return matricula;
     }
 
 

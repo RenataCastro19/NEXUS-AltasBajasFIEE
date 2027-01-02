@@ -30,6 +30,12 @@ public class SecretarioService {
     @Autowired
     private UsuarioRolRepository usuarioRolRepository;
 
+    @Autowired
+    private HorarioService horarioService;
+
+    @Autowired
+    private PeriodoService periodoService;
+
     //LISTAR SOLCITUDES PENDIENTES
     @Transactional(readOnly = true)
     public List<SolicitudDetalleDTO> listarPendientes(){
@@ -69,6 +75,8 @@ public class SecretarioService {
             throw new ReglaNegocioException("El grupo ya no tiene lugares disponibles");
         }
 
+        horarioService.revisarChoqueYCreditos(alumno, grupo, periodoService.periodoActivo());
+
         //hay cupo se crea vacia la inscripcio del alumno
         Inscripcion inscripcion = new Inscripcion();
         inscripcion.setAlumno(alumno);
@@ -79,7 +87,8 @@ public class SecretarioService {
         //se marca la solicitud como resulta
         detalle.setEstado(EstadoSolicitudDetalle.ACEPTADA);
         detalle.setSecretario(secretario);
-        detalle.setFechaSolucion(LocalDate.now());
+        //fecha de solucion con la hora del sistema
+        detalle.setFechaSolucion(periodoService.ahora().toLocalDate());
 
         SolicitudDetalle guardado = solicitudDetalleRepository.save(detalle);
 
@@ -96,7 +105,7 @@ public class SecretarioService {
         //cambia el estado a rechazada, guarda quien lo resolcio y cuando
         detalle.setEstado(EstadoSolicitudDetalle.RECHAZADA);
         detalle.setSecretario(secretario);
-        detalle.setFechaSolucion(LocalDate.now());
+        detalle.setFechaSolucion(periodoService.ahora().toLocalDate());
 
         //guarda y devuvle la fecha ya actualizada
         return new SolicitudDetalleDTO(solicitudDetalleRepository.save(detalle));
